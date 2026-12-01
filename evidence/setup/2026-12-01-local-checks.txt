@@ -1,0 +1,118 @@
+Agent-captured local command output, 2026-12-01. CWD: D:/Labs/online-bookstore-capstone
+
+=== Baseline chain: initial UI attempt manually cancelled; D1 not reached ===
+{"status":"completed","sessionId":"cool-slug:57dc708f4d62","exitCode":1,"exitReason":"manual-cancel","timedOut":false,"noOutputTimedOut":false,"name":"$env:WRANGLER_SEND_METRICS='false'; npm","output":"\n> online-bookstore-capstone@0.1.0 check:starter\n> node scripts/check-starter.mjs\n\nStarter structure and default write guard configuration checked. No runtime tests implied.\nCHECK_STARTER_EXIT=0\n\n> online-bookstore-capstone@0.1.0 typecheck\n> tsc -p tsconfig.json && tsc -p client/tsconfig.json && tsc -p tests/tsconfig.json\n\nTYPECHECK_EXIT=0\n\n> online-bookstore-capstone@0.1.0 build\n> esbuild client/main.tsx --bundle --jsx=automatic --minify --outfile=public/assets/app.js\n\n\n  public\\assets\\app.js  185.4kb\n\nDone in 57ms\nBUILD_EXIT=0\n\n> online-bookstore-capstone@0.1.0 test:unit\n> vitest run --config vitest.config.ts --project unit\n\n\n RUN  v3.2.4 D:/Labs/online-bookstore-capstone\n\n ✓  unit  tests/unit/http.test.ts (1 test) 3ms\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  11:03:31\n   Duration  12.78s (transform 3.13s, setup 0ms, collect 1.75s, tests 3ms, environment 0ms, prepare 6.91s)\n\nUNIT_EXIT=0\n\n> online-bookstore-capstone@0.1.0 test:ui\n> vitest run --config vitest.config.ts --project ui\n\n\n RUN  v3.2.4 D:/Labs/online-bookstore-capstone\n\n\nProcess stopped by request (code 1).","total":42,"totalLines":42,"totalChars":1075,"truncated":false}
+=== wrangler d1 execute DB --local --command SELECT 1 AS ok; ===
+
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database DB ([database UUID redacted]) from .wrangler\state\v3\d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "ok": 1
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 23
+    }
+  }
+]
+D1_EXIT=0
+
+=== generate-types; typecheck; test:integration ===
+
+> online-bookstore-capstone@0.1.0 generate-types
+> wrangler types
+
+
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Generating project types...
+
+declare namespace Cloudflare {
+	interface GlobalProps {
+		mainModule: typeof import("./src/index");
+	}
+	interface Env {
+		WRITES_ENABLED: string;
+		DB: D1Database;
+		ASSETS: Fetcher;
+	}
+}
+interface Env extends Cloudflare.Env {}
+
+Generating runtime types...
+
+Runtime types generated.
+
+
+✨ Types written to worker-configuration.d.ts
+
+📖 Read about runtime types
+https://developers.cloudflare.com/workers/languages/typescript/#generate-types
+📣 Remember to rerun 'wrangler types' after you change your wrangler.json file.
+
+GENERATE_TYPES_EXIT=0
+
+> online-bookstore-capstone@0.1.0 typecheck
+> tsc -p tsconfig.json && tsc -p client/tsconfig.json && tsc -p tests/tsconfig.json
+
+RECHECK_EXIT=0
+
+> online-bookstore-capstone@0.1.0 test:integration
+> npm run build && node scripts/test-integration.mjs
+
+
+> online-bookstore-capstone@0.1.0 build
+> esbuild client/main.tsx --bundle --jsx=automatic --minify --outfile=public/assets/app.js
+
+
+  public\assets\app.js  185.4kb
+
+Done in 73ms
+
+ ⛅️ wrangler 4.50.0 (update available 4.169.1)
+──────────────────────────────────────────────
+Your Worker has access to the following bindings:
+Binding                                  Resource                  Mode
+env.DB (bookstore-test)                  D1 Database               local
+env.ASSETS                               Assets                    local
+env.WRITES_ENABLED ("false")             Environment Variable      local
+
+⎔ Starting local server...
+file:///D:/Labs/online-bookstore-capstone/scripts/test-integration.mjs:31
+  if(!ready) throw new Error('Local Worker did not start or D1 health failed');
+                   ^
+
+Error: Local Worker did not start or D1 health failed
+    at file:///D:/Labs/online-bookstore-capstone/scripts/test-integration.mjs:31:20
+
+Node.js v26.13.0
+INTEGRATION_EXIT=1
+
+=== UI retry: npm run test:ui -- --maxWorkers=1 --minWorkers=1 ===
+
+> online-bookstore-capstone@0.1.0 test:ui
+> vitest run --config vitest.config.ts --project ui --maxWorkers=1 --minWorkers=1
+
+
+ RUN  v3.2.4 D:/Labs/online-bookstore-capstone
+
+ ✓  ui  tests/ui/app.test.tsx (2 tests) 252ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  11:07:18
+   Duration  97.10s (transform 3.08s, setup 33.03s, collect 2.96s, tests 252ms, environment 55.04s, prepare 4.09s)
+
+
+Exit code: 0

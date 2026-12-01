@@ -1,0 +1,193 @@
+Agent-captured output, 2026-12-01; explicitly authorized setup evidence.
+Commands: node --version; npm --version; git --version; uv --version; specify version; specify check; specify init --help
+CWD: D:/Labs/online-bookstore-capstone
+v26.13.0
+11.20.0
+git version 2.52.0.windows.1
+uv 0.13.9 (6b2d39dcc 2026-11-17 x86_64-pc-windows-msvc)
+             ███████╗██████╗ ███████╗ ██████╗██╗███████╗██╗   ██╗              
+             ██╔════╝██╔══██╗██╔════╝██╔════╝██║██╔════╝╚██╗ ██╔╝              
+             ███████╗██████╔╝█████╗  ██║     ██║█████╗   ╚████╔╝               
+             ╚════██║██╔═══╝ ██╔══╝  ██║     ██║██╔══╝    ╚██╔╝                
+             ███████║██║     ███████╗╚██████╗██║██║        ██║                 
+             ╚══════╝╚═╝     ╚══════╝ ╚═════╝╚═╝╚═╝        ╚═╝                 
+                                                                               
+               GitHub Spec Kit - Spec-Driven Development Toolkit               
+
+┌────────────────────────── Specify CLI Information ──────────────────────────┐
+│                                                                             │
+│     CLI Version    1.4.2                                                    │
+│                                                                             │
+│          Python    3.12.16                                                  │
+│        Platform    Windows                                                  │
+│    Architecture    AMD64                                                    │
+│      OS Version    10.0.19045                                               │
+│         OpenSSL    OpenSSL 3.5.9 29 Sep 2026                                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+             ███████╗██████╗ ███████╗ ██████╗██╗███████╗██╗   ██╗              
+             ██╔════╝██╔══██╗██╔════╝██╔════╝██║██╔════╝╚██╗ ██╔╝              
+             ███████╗██████╔╝█████╗  ██║     ██║█████╗   ╚████╔╝               
+             ╚════██║██╔═══╝ ██╔══╝  ██║     ██║██╔══╝    ╚██╔╝                
+             ███████║██║     ███████╗╚██████╗██║██║        ██║                 
+             ╚══════╝╚═╝     ╚══════╝ ╚═════╝╚═╝╚═╝        ╚═╝                 
+                                                                               
+               GitHub Spec Kit - Spec-Driven Development Toolkit               
+
+Checking for installed tools...
+
+Check Available Tools
+├── ● Antigravity (not found)
+├── ● Alquimia AI (not found)
+├── ● Amp (not found)
+├── ● Auggie CLI (not found)
+├── ○ IBM Bob (no CLI required)
+├── ● Claude Code (not found)
+├── ○ Cline (no CLI required)
+├── ● CodeBuddy (not found)
+├── ● Codex CLI (not found)
+├── ● Command Code (not found)
+├── ○ GitHub Copilot (no CLI required)
+├── ○ Cursor (no CLI required)
+├── ● Devin for Terminal (not found)
+├── ● Docker Agent (not found)
+├── ● Factory Droid (not found)
+├── ● DeepSeek Harness (not found)
+├── ○ Firebender (no CLI required)
+├── ● Forge (not found)
+├── ● Gemini CLI (not found)
+├── ● Goose (not found)
+├── ● Grok Build (not found)
+├── ● Hermes Agent (not found)
+├── ● Junie (not found)
+├── ○ Kilo Code (no CLI required)
+├── ● Kimi Code (not found)
+├── ● Kiro CLI (not found)
+├── ○ Lingma (no CLI required)
+├── ● MiniMax Code (not found)
+├── ● Muse Code (not found)
+├── ○ None (shared scaffolding only) (no CLI required)
+├── ● Oh My Pi (not found)
+├── ● opencode (not found)
+├── ● Pi Coding Agent (not found)
+├── ● Qoder CLI (not found)
+├── ● Qwen Code (not found)
+├── ● RovoDev ACLI (not found)
+├── ● SHAI (not found)
+├── ● Tabnine CLI (not found)
+├── ○ Trae (no CLI required)
+├── ● Mistral Vibe (not found)
+├── ● ZCode (not found)
+├── ○ Zed (no CLI required)
+├── ● Visual Studio Code (available)
+└── ● Visual Studio Code Insiders (not found)
+
+Specify CLI is ready to use!
+Tip: Install a coding agent for the best experience
+Tip: Run 'specify self check' to verify you have the latest CLI version
+                                                                               
+ Usage: specify init [OPTIONS] [project_name]                                  
+                                                                               
+ Initialize a new Specify project.                                             
+                                                                               
+ Project files are scaffolded from assets bundled inside the specify-cli       
+ package, so initialization does not need network access and templates         
+ match the installed CLI version.                                              
+                                                                               
+ This command will:                                                            
+ 1. Check that required tools are installed                                    
+ 2. Let you choose your coding agent integration, or default to Copilot        
+    in non-interactive sessions (no TTY, or --non-interactive)                 
+ 3. Install bundled Spec Kit templates, scripts, workflow, and shared          
+    project infrastructure                                                     
+ 4. Set up coding agent integration commands and optional presets              
+                                                                               
+ Examples:                                                                     
+     specify init my-project                                                   
+     specify init my-project --integration claude                              
+     specify init --ignore-agent-tools my-project                              
+     specify init . --integration claude         # Initialize in current       
+ directory                                                                     
+     specify init .                     # Initialize in current directory      
+ (interactive integration selection)                                           
+     specify init --here --integration claude    # Alternative syntax for      
+ current directory                                                             
+     specify init --here --integration codex --integration-options="--skills"  
+     specify init --here --integration codebuddy                               
+     specify init --here --integration vibe      # Initialize with Mistral     
+ Vibe support                                                                  
+     specify init --here                                                       
+     specify init --here --force  # Skip confirmation when current directory   
+ not empty                                                                     
+     specify init my-project --non-interactive  # CI/agent: defaults, no       
+ prompts                                                                       
+     specify init --here --force --non-interactive --integration claude  #     
+ Scripted init, no hang                                                        
+     specify init my-project --integration claude   # Claude installs skills   
+ by default                                                                    
+     specify init --here --integration gemini                                  
+     specify init my-project --integration generic                             
+ --integration-options="--commands-dir .myagent/commands/"  # Bring your own   
+ agent; requires --commands-dir                                                
+     specify init my-project --integration claude --preset                     
+ healthcare-compliance  # With preset                                          
+     specify init my-project --integration copilot --extension git  # With     
+ bundled extension                                                             
+     specify init my-project --extension git --extension selftest  # Multiple  
+ extensions                                                                    
+     specify init my-project --extension ./my-extensions/custom-ext  # Local   
+ path extension                                                                
+     specify init my-project --extension                                       
+ https://example.com/extensions/my-ext.zip --trust-extension-urls  # URL       
+ extension (non-interactive)                                                   
+                                                                               
+┌─ Arguments ─────────────────────────────────────────────────────────────────┐
+│   project_name      <str>  Name for your new project directory (optional if │
+│                            using --here, or use '.' for current directory)  │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Options ───────────────────────────────────────────────────────────────────┐
+│ --script                      <str>        Script type to use: sh, ps, or   │
+│                                            py                               │
+│ --ignore-agent-tools          <bool>       Skip checks for coding agent     │
+│                                            tools like Claude Code           │
+│ --here                        <bool>       Initialize project in the        │
+│                                            current directory instead of     │
+│                                            creating a new one               │
+│ --force                       <bool>       Force merge/overwrite when using │
+│                                            --here (skip confirmation)       │
+│ --allow-symlinks              <bool>       Persist permission for contained │
+│                                            symlinks in migrated FileHelper  │
+│                                            operations (default: deny).      │
+│ --non-interactive             <bool>       Never prompt. Use documented     │
+│                                            defaults for unspecified         │
+│                                            selections and fail instead of   │
+│                                            hanging when a choice has no     │
+│                                            safe default. Required for agent │
+│                                            harnesses that allocate a PTY    │
+│                                            but cannot send arrow-key input. │
+│ --preset                      <str>        Install a preset during          │
+│                                            initialization (by preset ID)    │
+│ --integration                 <str>        AI coding agent integration to   │
+│                                            use (e.g. --integration          │
+│                                            copilot). See 'specify check'    │
+│                                            for available integrations.      │
+│ --integration-options         <str>        Options for the integration      │
+│                                            (e.g.                            │
+│                                            --integration-options="--comman… │
+│                                            .myagent/cmds")                  │
+│ --extension                   <list[str]>  Install an extension during      │
+│                                            initialization (bundled name,    │
+│                                            local path, or HTTPS URL).       │
+│                                            Repeatable.                      │
+│ --trust-extension-urls        <bool>       Pre-authorize installing         │
+│                                            extensions from external URLs    │
+│                                            without the interactive trust    │
+│                                            prompt (required for             │
+│                                            non-interactive URL installs).   │
+│ --trust-integration           <bool>       Authorize executing a reviewed   │
+│                                            external integration package     │
+│                                            without prompting.               │
+│ --help                        <bool>       Show this message and exit.      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
