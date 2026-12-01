@@ -19,7 +19,29 @@ export default {
       // Match exact search and semantic paths BEFORE book IDs.
       if (request.method === 'GET') {
         if (path === '/api/books/semantic') return todo(3);
-        if (['/api/categories', '/api/books', '/api/books/search'].includes(path) || /^\/api\/books\/\d+$/.test(path)) return todo(1);
+        const select = `SELECT b.id, b.title, b.author, b.description, b.price_cents AS priceCents, b.stock, b.category_id AS categoryId, c.name AS category FROM books b JOIN categories c ON c.id=b.category_id`;
+        if (path === '/api/categories') {
+          const {results} = await env.DB.prepare('SELECT id,name FROM categories ORDER BY id').all();
+          return Response.json({categories: results});
+        }
+        if (path === '/api/books') {
+          const {results} = await env.DB.prepare(select + ' ORDER BY b.id').all();
+          return Response.json({books: results});
+        }
+        if (path === '/api/books/search') {
+          const q = new URL(request.url).searchParams.get('q')?.trim();
+          if (!q || q.length > 100) return apiError(400, 'INVALID_INPUT', 'Query must contain 1 to 100 characters.');
+          const pattern = '%' + q.toLowerCase().replace(/[!%_]/g, ch => '!' + ch) + '%';
+          const {results} = await env.DB.prepare(select + " WHERE LOWER(b.title) LIKE ? ESCAPE '!' OR LOWER(b.author) LIKE ? ESCAPE '!' ORDER BY b.id LIMIT 10").bind(pattern,pattern).all();
+          return Response.json({books: results});
+        }
+        if (/^\/api\/books\/[^/]+$/.test(path)) {
+          const raw = path.split('/').pop() ?? '';
+          const id = Number(raw);
+          if (!/^\d+$/.test(raw) || !Number.isSafeInteger(id) || id < 1) return apiError(400,'INVALID_INPUT','Invalid book ID.');
+          const book = await env.DB.prepare(select + ' WHERE b.id=?').bind(id).first();
+          return book ? Response.json(book) : apiError(404,'BOOK_NOT_FOUND','Book not found.');
+        }
         if (/^\/api\/orders\/\d+\/status$/.test(path) || /^\/api\/courses\/\d+\/books$/.test(path)) return todo(3);
       }
       if (request.method === 'POST' && path === '/api/orders') return todo(2);

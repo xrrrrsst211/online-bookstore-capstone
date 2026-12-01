@@ -41,3 +41,58 @@ Do not fabricate test results. Report actual completed tasks and remaining probl
 - Spec Kit initialized at 1.4.2 rather than README candidate 1.4.4; preserve generated files and placeholder constitution pending approval. Node 26 differs from package engine >=22 <23. No toolchain upgrade attempted.
 - Actual command results, changed paths and limitations: [setup verification](../evidence/setup/2026-12-01-lab0-verification.md). This newly added agent-generated record is authorized by this prompt; no existing evidence or wiki/raw snapshot is rewritten.
 - No Wishlist source, migration or tests implemented; no deployment, remote migration, commit or push.
+
+## 2026-12-01 — Session 1 specifications and planning
+
+### Development prompt (verbatim; transport metadata omitted)
+```text
+Select project: online-bookstore.
+
+Work only inside D:/Labs/online-bookstore-capstone.
+
+Read AGENTS.md, README.md, docs/course-plan.md, the project skills and initialized Spec Kit instructions.
+
+Prepare all Session 1 specification and planning deliverables:
+
+1. Project constitution.
+2. specs/001-catalog-search/spec.md.
+3. specs/001-catalog-search/plan.md.
+4. specs/001-catalog-search/data-model.md.
+5. specs/001-catalog-search/tasks.md.
+6. Draft specs/004-individual-extension/ for Book Wishlist, including an ERD.
+
+The common database must contain six tables: categories, books, customers, orders, order_items and order_events.
+
+Include ERD, cardinality, 3NF, primary keys, foreign keys, composite keys, indexes, UNIQUE and CHECK constraints.
+
+Plan a real D1-backed React catalog, categories API, book detail API and parameterized SQL LIKE keyword search by title and author.
+
+Search must be case-insensitive, return at most 10 results, escape literal wildcard characters, return an empty array for unmatched keywords and HTTP 400 for empty queries.
+
+Include AC-SEARCH-01 through AC-SEARCH-05 and AC-UI-01 through AC-UI-03 according to the course plan.
+
+Reserve surrounding whitespace normalization for the later CHG-001 exercise.
+
+Plan SQL JOIN, GROUP BY, EXPLAIN QUERY PLAN, constraint checks and automated tests.
+
+Use local D1 and synthetic data only.
+
+Record this prompt in the AI prompt log.
+
+Prepare the documents and report a concise summary for human approval. Do not implement application code yet. Do not deploy, commit or push.
+```
+
+### Agent contribution and pending human decision
+- Selected D:/Labs/online-bookstore-capstone; initial Git status clean; existing branch feature/lab1-catalog-search and HEAD 0d2b406343477aecba4b858710f42fd849171946 preserved.
+- Read course/project skills and initialized constitution/specify/plan/tasks instructions. Resolved active constitution/spec templates, ran setup-plan and setup-tasks successfully; no extension hooks file present. No reinitialization/template changes.
+- Prepared draft constitution 0.1.0-draft, 001 spec/plan/data-model/tasks, supporting research/API/quickstart/checklist, and 004 Wishlist spec/data-model/plan/checklist. Used the two explicitly requested feature directories; .specify/feature.json retains 001 as active. Future 002/003 workflows must explicitly retain course IDs.
+- All 30 implementation tasks remain unchecked. All acceptance/runtime tests Not run in this documentation-only task. Human ratification, runtime prerequisite resolution and task approval remain outstanding.
+- Proposed ASCII English case-insensitive LIKE, deterministic book-ID order, 100-code-point q cap, literal wildcard escaping and no trim. These are draft decisions for review; CHG-001 normalization is deferred.
+- Common model has exactly six tables; Wishlist is a later seventh table, not initial migration content. No application code, migration, seed, tests or deployment config changed. No deploy/commit/push.
+- Changed paths: .specify/memory/constitution.md, .specify/feature.json, specs/001-catalog-search/, specs/004-individual-extension/, and this prompt log.
+
+### Actual document verification (2026-12-01)
+- Local validation scanned 12 feature Markdown documents: zero broken relative links or detected scaffold placeholders; all eight required course AC IDs present.
+- Checked 30 sequential unchecked task IDs and task references to all 25 canonical constrained common-model fields; zero validation errors.
+- git diff --check exited 0; only LF-to-CRLF advisory warnings. Protected implementation/config paths had no diff. No application/SQL/UI tests run because this request is documentation-only.
+- Final hook check: .specify/extensions.yml absent. Human approval remains pending; document checks do not approve requirements or complete implementation tasks.

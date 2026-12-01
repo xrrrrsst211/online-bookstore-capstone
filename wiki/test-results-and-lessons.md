@@ -7,3 +7,40 @@ See [[sources/lab0-2026-12-01]] and the [actual setup record](../evidence/setup/
 Lessons: JSONC accepted by Wrangler can still fail the starter runner’s strict JSON.parse; generated binding declarations can be stale even when TypeScript passes; successful checks on Node 26 do not establish Node 22 reproducibility.
 
 Final requested checks: typecheck/build passed, unit 1/1 passed, UI single-worker retry 2/2 passed, local D1 returned ok=1. Default UI attempt was cancelled after stalled startup; extra HTTP integration failed its Worker health startup check. Exact commands/output: [local checks](../evidence/setup/2026-12-01-local-checks.txt). No Wishlist AC is marked passed.
+
+
+## Session 1 - Verification Results
+
+Date: 2026-12-01
+
+- TypeScript typecheck: Passed.
+- React build: Passed.
+- Unit tests: 1/1 passed.
+- UI tests: 2/2 passed.
+- Local D1 migration: Passed.
+- Database seed: 12 books loaded successfully.
+- Catalog API: Working.
+- React catalog: Displays actual D1 records.
+- Keyword search: Returns matching database records.
+- Empty search results: Verified.
+- Browser Network: Verified JSON API response.
+- CHG-001: Whitespace normalization implemented.
+
+## Known Limitations
+
+The automated integration test runner failed during
+database seeding with ERR_INVALID_STATE.
+
+SQL seed statements were successfully executed
+individually using PowerShell.
+
+Node.js 26 differs from the required Node.js 22.
+Spec Kit 1.4.2 differs from the recommended version.
+
+OpenClaw reached its AI usage limit during Session 1.
+Implementation was continued with ChatGPT assistance.
+
+Telegram connectivity was configured successfully.
+Project selection was verified through the Dashboard.
+
+No remote deployment was performed.

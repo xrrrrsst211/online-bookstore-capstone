@@ -8,7 +8,7 @@ const root = process.cwd();
 const temp = await mkdtemp(join(root,'.integration-'));
 let worker;
 try {
-  for (const name of ['src','public','migrations']) await cp(join(root,name),join(temp,name),{recursive:true});
+  for (const name of ['src','public','migrations','sql']) await cp(join(root,name),join(temp,name),{recursive:true});
   await symlink(join(root,'node_modules'),join(temp,'node_modules'),process.platform === 'win32' ? 'junction' : 'dir');
   // A fixed, local-only config: never inherit remote resources or .dev.vars.
   // Extend explicitly in later labs with local-only bindings and isolated fixture migrations.
@@ -21,9 +21,15 @@ try {
   await new Promise(res=>server.close(res));
   const url = `http://127.0.0.1:${port}`;
   const env = {...process.env, CI:'true', WRANGLER_SEND_METRICS:'false'};
+  const cli = resolve('node_modules/wrangler/bin/wrangler.js');
+  for (const args of [['d1','migrations','apply','DB','--local'],['d1','execute','DB','--local','--file','sql/seed.sql']]) {
+    const child = spawn(process.execPath,[cli,...args,'--config','wrangler.json','--persist-to',join(temp,'state')],{cwd:temp,env,stdio:'inherit'});
+    const result = await new Promise((res,rej)=>{child.once('error',rej);child.once('exit',res);});
+    if(result!==0) throw new Error('Local test database setup failed');
+  }
   worker = spawn(process.execPath,[resolve('node_modules/wrangler/bin/wrangler.js'),'dev','--local','--config','wrangler.json','--ip','127.0.0.1','--port',String(port),'--persist-to',join(temp,'state')],{cwd:temp,env,stdio:'inherit'});
   let ready=false;
-  for(let i=0;i<120;i++) {
+  for(let i=0;i<240;i++) {
     if(worker.exitCode!==null) break;
     try {if((await fetch(`${url}/api/health`,{signal:AbortSignal.timeout(1000)})).ok){ready=true;break;}} catch {}
     await sleep(500);

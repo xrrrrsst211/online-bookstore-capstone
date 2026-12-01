@@ -1,4 +1,4 @@
-export type Book = {id: number; title: string; author: string; priceCents: number; stock: number; description?: string; categoryId?: number};
+export type Book = {id: number; title: string; author: string; priceCents: number; stock: number; description?: string; categoryId?: number; category?: string};
 export type Category = {id: number; name: string};
 export type Purchase = {customerId: number; bookId: number; qty: number; requestKey: string};
 export type Receipt = {orderId: number; bookId: number; qty: number; unitPriceCents: number; totalCents: number};

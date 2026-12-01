@@ -15,3 +15,15 @@ it('rejects writes by default without business tables', async () => {
   const r = await fetch(`${base}/api/orders`, {method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
   expect(r.status).toBe(403); expect(await r.json()).toMatchObject({error:{code:'WRITES_DISABLED'}});
 });
+it('serves catalog, details and SQL keyword search', async () => {
+  const get = async (p:string) => {const r=await fetch(`${base}${p}`);expect(r.status).toBe(200);return r.json();};
+  const catalog=await get('/api/books'); expect(catalog.books.length).toBeGreaterThan(0);
+  expect((await get('/api/categories')).categories.length).toBeGreaterThan(0);
+  expect((await get('/api/books/1')).id).toBe(1);
+  const a=await get('/api/books/search?q=database');expect(a.books.length).toBeGreaterThan(0);expect(a.books.length).toBeLessThanOrEqual(10);
+  expect(await get('/api/books/search?q=DATABASE')).toEqual(a);
+  expect(await get('/api/books/search?q=unknownxyz')).toEqual({books:[]});
+  expect(await get('/api/books/search?q=%25')).toEqual({books:[]});
+  expect((await fetch(`${base}/api/books/search?q=`)).status).toBe(400);
+  expect((await fetch(`${base}/api/books/99999`)).status).toBe(404);
+});

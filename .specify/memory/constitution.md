@@ -1,50 +1,63 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- Sync Impact Report: placeholder scaffold -> 0.1.0-draft (first governance proposal).
+Added: five project principles, safety constraints, approval workflow and governance.
+Removed: example placeholder text only. Templates/commands unchanged.
+TODO: human ratification date; remove this review comment before an approved commit. -->
+# Online Bookstore Constitution
+
+Status: DRAFT FOR HUMAN APPROVAL. Preparing this document does not authorize implementation.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Relational integrity and normalization
+D1 MUST be authoritative for books, money, inventory and orders. The common model MUST contain
+categories, books, customers, orders, order_items and order_events in 3NF. PK, FK, composite keys,
+UNIQUE, NOT NULL and CHECK constraints MUST enforce row-level invariants. Derived display values
+MUST NOT replace database facts. Historical order-item prices are purchase-time facts.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Approved specifications before implementation
+Every feature MUST have measurable ACs, a reviewed model/contract and dependency-ordered tasks.
+The student MUST approve the constitution, specification, plan and implementation tasks before code
+or migration work. A draft is not approval. Behavior changes MUST use a reviewed CHG entry and
+regression tests; surrounding search whitespace normalization is reserved for CHG-001.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Safe SQL and atomic state changes
+All request values MUST be bound parameters; literal LIKE metacharacters MUST be escaped separately.
+Future purchases MUST use atomic D1 batches, nonnegative stock and request-key uniqueness, and
+create the order/item/outbox consistently. Zero affected rows alone MUST NOT be treated as rollback.
+No purchase, FTS, Queue or Wishlist implementation is authorized by Session 1 planning.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Full-stack consistency and demonstrable verification
+React MUST load catalog/search/detail from Worker APIs backed by D1, not hard-coded production data
+or browser-side search. Loading, empty, error and detail states MUST be visible and accessible.
+Each AC MUST map to automated tests and appropriate SQL/API/browser evidence. Mocks prove component
+behavior only. Unexecuted checks MUST say Not run; no invented passes, screenshots or performance.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Local safety, provenance and minimal dependencies
+Use synthetic customers/books and simulated purchases only. Use the existing single main agent and
+selected repository. Retain DB as the only D1/service resource and ASSETS for static UI in this phase.
+Every SQL command MUST target local D1. Do not deploy, commit, push, change remote resources, expose
+secrets, or modify unrelated projects. Prefer the existing React/Worker/D1/Vitest toolchain over new
+services or dependencies. Preserve student files and source evidence.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Scope and Safety Constraints
+Session 1 designs the six-table foundation and read-only catalog/search/detail. Later features need
+separate approval. Default WRITES_ENABLED remains false; future mutation routes MUST enforce it.
+Money MUST use integer cents. Foreign keys remain enabled; constraint tests use isolated fixtures,
+never a shared database reset. Source/test artifacts are distinct from generated bundles and evidence.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow and Quality Gates
+Read project rules and actual Git status first. Specify -> clarify -> plan -> tasks -> human approval
+-> implement -> run local unit/UI/integration/SQL checks -> compare with ACs -> review actual evidence.
+Approval must identify accepted paths/task IDs and unresolved exclusions. Do not silently promote a
+proposal to approved. Record prompts and decisions in docs/ai-prompt-log.md. Wiki is derivative;
+student-owned raw evidence is not rewritten. Stop dependent work when a runtime gate fails.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This draft proposes project governance consistent with AGENTS.md and the course plan, not a replacement
+for higher-priority safety rules. Student ratification is pending; instructor acceptance is additionally
+needed for narrowed Wishlist scope. Amendments require rationale, impacted ACs/tasks, human approval,
+and actual regression results when code changes. Use major versions for incompatible principles,
+minor for added governance, patch for clarification; 0.1.0-draft is the first proposal, not ratified 1.0.
+Review compliance at planning and implementation handoff; exceptions need explicit approval.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 0.1.0-draft | **Ratified**: TODO(RATIFICATION_DATE): pending human approval | **Last Amended**: 2026-12-01
