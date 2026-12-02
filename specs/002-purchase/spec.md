@@ -5,7 +5,7 @@
 
 - Feature: 002-purchase
 - Branch: feature/002-purchase
-- Status: Draft
+- Status: Approved
 - Date: 2026-12-02
 - Project: Online Bookstore
 

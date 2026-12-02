@@ -10,3 +10,12 @@ Append date, action (ingest/query/lint), source path, commit, pages changed, and
 
 ### Lint and verification follow-up
 Local D1 SELECT 1 succeeded. Additional local HTTP integration failed before tests because the Worker did not become healthy within the startup window. Documentation link scan returned `DOCUMENT_LINK_ERRORS=[]`; `git diff --check` returned 0 (line-ending conversion warnings only). Integration temporary directory was absent after the runner finished. These checks do not prove browser rendering or Wishlist acceptance.
+
+## 2026-12-02 - Session 2 documentation
+
+- Action: ingest local verification results.
+- Revision: 675ec70 plus uncommitted Session 2 changes.
+- Sources: docs/session2-test-results.md, docs/browser-test-report.md, docs/search-evaluation.md.
+- Updated pages: index, test-results-and-lessons, log.
+- Outstanding: final specification review, evidence indexing, pull request and approved merge.
+- No raw wiki evidence modified.

@@ -44,3 +44,22 @@ Telegram connectivity was configured successfully.
 Project selection was verified through the Dashboard.
 
 No remote deployment was performed.
+## 2026-12-02 - Session 2 test results
+
+- Typecheck and build: PASS.
+- Unit tests: 11/11 PASS.
+- Integration tests: 8/8 PASS.
+- UI tests: 2/2 PASS.
+- FTS5 synchronization: 3/3 PASS.
+- Atomic purchase concurrency: 20/20 PASS.
+- Negative control A: overselling in 20/20 trials.
+- Negative control B: partial writes in 20/20 trials.
+- Actual application: no overselling or partial writes in 20 trials.
+
+Lesson: CHECK constraints protect inventory but do not
+replace atomic transactions.
+
+Source: [Session 2 test results](../docs/session2-test-results.md).
+
+Limitations: local verification only; full UI retry
+verification and search benchmarking remain unconfirmed.

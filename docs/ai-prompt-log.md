@@ -96,3 +96,18 @@ Prepare the documents and report a concise summary for human approval. Do not im
 - Checked 30 sequential unchecked task IDs and task references to all 25 canonical constrained common-model fields; zero validation errors.
 - git diff --check exited 0; only LF-to-CRLF advisory warnings. Protected implementation/config paths had no diff. No application/SQL/UI tests run because this request is documentation-only.
 - Final hook check: .specify/extensions.yml absent. Human approval remains pending; document checks do not approve requirements or complete implementation tasks.
+
+## 2026-12-02 - Session 2
+
+AI tools: OpenClaw and ChatGPT.
+
+OpenClaw performed a read-only repository inspection.
+ChatGPT assisted with specifications, SQL migration,
+TypeScript implementation, React components,
+test scripts, troubleshooting and documentation.
+
+The student approved the specification and executed
+local commands, browser checks and database tests.
+
+Reported test results are based on observed output.
+No remote deployment is claimed.
