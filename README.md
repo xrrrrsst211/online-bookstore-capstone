@@ -129,3 +129,6 @@ See `docs/advanced-bindings.md` for configuration guidance. Add resources only a
 ## 8. Release evidence
 
 Do not tag `core-a` or `final` until actual required tests are run. Complete the documentation templates and link exact commit and sanitized output. The starter tests only check environment and guard contracts; they cannot prove the final ACs. See `docs/instructor-preflight.md` for actual limitations of this archive.
+
+## Current Session 2 status — 2026-12-02
+Starter limitations above describe the original archive, not current implementation. FTS5 and atomic purchase are implemented and locally tested. See [current remediation/results](docs/session2-remediation.md) and [pending decisions](docs/session2-decisions.md). Use Node 22. CI includes scripts/test-purchase.mjs and tests/concurrency/negative-control.mjs. No deployment/remote verification or release tag is claimed.

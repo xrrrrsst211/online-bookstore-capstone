@@ -48,7 +48,7 @@ it('rejects writes by default', async () => {
     headers: {
       'Content-Type': 'application/json'
     },
-    body: '{}'
+    body: JSON.stringify({customerId:1,bookId:1,qty:1,requestKey:'disabled-write-probe'})
   });
 
   expect(r.status).toBe(403);

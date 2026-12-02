@@ -1,4 +1,4 @@
-﻿# Session 2 - Test Results
+# Session 2 - Test Results
 
 Date: 2026-12-02
 Environment: Local Worker and isolated D1.
@@ -61,3 +61,10 @@ npx --yes --package=node@22 node scripts/test-negative-control.mjs
 These are local test results, not production verification.
 Raw evidence consists of student-captured screenshots
 and actual terminal output.
+
+## 2026-12-02 remediation rerun (supersedes counts above)
+[Actual results and reproduction](session2-remediation.md): Node 22.23.5; typecheck/build PASS; unit 47/47; UI 7/7; integration 8/8 plus SQL writes-disabled nonmutation; purchase validation/error matrix PASS; triggers 3/3; concurrency 20/20; invariants PASS; negative A overselling 20/20 and B partial writes 20/20. All local. Base d1cebee plus uncommitted remediation, not HEAD-only proof.
+The new automated observations are agent-executed, not student screenshots. Existing student raw files unchanged. UI failure simulations are mocked transport, hosted CI Not run. Negative-control implementation is tests/concurrency/negative-control.mjs; old scripts entry point retained as wrapper.
+
+## Finalization approval — 2026-12-02
+Student explicitly approved all six decisions; compatibility approval is no longer pending. Constitution ratified 1.0.0; plan status Approved; T004 complete. Earlier pending/prohibited-delivery notes are historical. Commit/push and PR preparation into main are now authorized, but merge/tag/deploy/remote DB remain prohibited. Existing Node 22 results reused; no implementation changes in finalization. [Final convergence review](session2-convergence.md) records live-browser/raw-evidence limitations and remaining delivery gates.

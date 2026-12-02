@@ -6,7 +6,7 @@
 - Feature: 002-purchase
 - Branch: feature/002-purchase
 - Date: 2026-12-02
-- Status: Draft
+- Status: Approved
 - Specification: spec.md
 
 ## 2. Technical Context
@@ -185,3 +185,11 @@ verification and approved merge.
 ## 12. Approval
 
 Student approval: Approved on 2026-12-02.
+## 2026-12-02 remediation — FTS5 recovery clarification
+Cloudflare documents that export is unsupported for virtual tables, including databases containing them. Therefore wrangler d1 export is not a full-database backup solution after 0002_fts.sql.
+Source checked 2026-12-02: https://developers.cloudflare.com/d1/best-practices/import-export-data/#known-limitations
+Proposed later remote-demo strategy: student-authorized D1 Time Travel restore point before remote changes; no remote operation is performed or claimed here. Alternative drop-export-recreate workflow must first be approved and rehearsed on a disposable copy: preserve authoritative relational tables, manage FTS-dependent triggers, remove derived virtual table, export, restore relational data, recreate FTS table/triggers and backfill. Do not blindly reapply an already-recorded migration. That workaround and Time Travel restoration are Not run in this Session 2 remediation.
+For an existing intact books_fts table, rebuild with INSERT INTO books_fts(books_fts) VALUES ('rebuild'); then verify MATCH results and all three triggers. Rebuild cannot recover lost books/orders and is not a backup. No change to 0001_initial.sql.
+
+## Finalization — 2026-12-02
+Plan header reconciled with recorded approval footer under approved decision 5. All six compatibility decisions in docs/session2-decisions.md are approved. Existing successful tests are reused because finalization changes documentation only. Live-browser edge-case capture limitations are retained in docs/session2-convergence.md.

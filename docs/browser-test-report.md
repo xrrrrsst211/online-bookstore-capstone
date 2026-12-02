@@ -25,3 +25,8 @@ Evidence: Student-captured browser and terminal screenshots.
 
 All tests were performed locally using synthetic data.
 No remote deployment was performed during this verification.
+
+## 2026-12-02 subsequent verification update
+The earlier same-key retry Not run row is historical. Student now reports browser LIKE and FTS search, receipt/inventory refresh, sold-out state, offline purchase and successful retry verified. These are student-reported results, not agent-observed screenshots. Actual sanitized capture files are still missing.
+Automated tests/ui/purchase.test.tsx: 5/5 PASS under Node 22, covering insufficient-stock refresh callback, distinct idempotency conflict, offline retry, simulated committed-but-lost response and sold-out state. Mocks do not establish browser/D1 end-to-end results. Browser stale-stock 409/refetch, key conflict and committed-but-lost response remain unverified; do not relabel them PASS from component tests.
+See [remediation](session2-remediation.md). Student should attach sanitized captures with date/tested revision and SQL proof, excluding request keys.

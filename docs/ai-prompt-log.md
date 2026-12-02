@@ -111,3 +111,10 @@ local commands, browser checks and database tests.
 
 Reported test results are based on observed output.
 No remote deployment is claimed.
+
+## 2026-12-02 — final Session 2 remediation
+Student authorized local implementation, targeted validation/UI tests, disabled-write SQL verification, FTS recovery documentation, evidence/traceability/Wiki reconciliation, marker normalization, test-only negative-control location and CI coverage. Student prohibited commits/push/merge/tag/deploy/remote DB operations and wiki/raw changes; requested one approval batch for compatibility/governance.
+Existing main OpenClaw agent added tests and minimal purchase diagnostics; retained existing React/Worker/D1/Vitest dependencies (no custom framework). Agent executed local Node 22.23.5 checks and recorded actual results in [remediation](session2-remediation.md). Student decisions are [pending](session2-decisions.md). No agents created or student raw evidence rewritten.
+
+## Finalization approval — 2026-12-02
+Student explicitly approved all six decisions; compatibility approval is no longer pending. Constitution ratified 1.0.0; plan status Approved; T004 complete. Earlier pending/prohibited-delivery notes are historical. Commit/push and PR preparation into main are now authorized, but merge/tag/deploy/remote DB remain prohibited. Existing Node 22 results reused; no implementation changes in finalization. [Final convergence review](session2-convergence.md) records live-browser/raw-evidence limitations and remaining delivery gates.

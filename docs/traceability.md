@@ -67,3 +67,17 @@ Additional verification:
 - Negative controls A/B: PASS (expected faults detected).
 
 Detailed results: docs/session2-test-results.md.
+
+## Current Session 2 status — remediation 2026-12-02
+This dated section supersedes earlier Session 2 status cells; earlier observations remain historical, not current failures. Authority: specs/002-purchase/spec.md; tested revision d1cebee + uncommitted remediation.
+- AC-ORDER-01/02/03/04/05/06: PASS locally; src/services/purchase.ts, migrations/0001_initial.sql, scripts/test-purchase.mjs. 20 independent trials and 21/21/21 totals; replay and changed-payload conflict both verified.
+- AC-ORDER-07: PASS in targeted matrix; src/routes/orders.ts, tests/unit/orders.test.ts and scripts/test-purchase.mjs; invalid types/ranges/keys/JSON and missing IDs, SQL nonmutation checks.
+- AC-ORDER-08: PASS; src/http.ts, tests/unit/http.test.ts, tests/unit/orders.test.ts, tests/integration/starter.test.ts and scripts/test-integration.mjs. Valid disabled POST 403 plus unchanged SQL snapshots.
+- AC-ORDER-09: PASS in tested cases; src/http.ts, src/routes/orders.ts, tests/unit/orders.test.ts and purchase script. 400/403/404/405/409 envelopes; sanitized 500 unit-tested, not real D1 fault injection.
+- AC-UI-04: student-reported browser PASS, receipt/refresh; sanitized capture missing. client/components/OrderReceipt.tsx and client/App.tsx.
+- AC-UI-05: automated component PASS (tests/ui/purchase.test.tsx, real PurchaseForm/API client, mocked transport). Student reports offline retry/sold-out PASS; browser stale-stock/key-conflict/committed-response-loss not verified.
+- Search/FTS: src/services/search.ts, migrations/0002_fts.sql, tests/unit/search.test.ts, tests/integration/starter.test.ts, scripts/test-purchase.mjs. Trigger 3/3, integration 8/8; browser LIKE/FTS student-reported. Broader 001 compatibility pending approval, not silently converged.
+Actual results/provenance: [remediation report](session2-remediation.md). Existing student logs: [purchase](../evidence/tests/session2-purchase.txt), [negative controls](../evidence/tests/session2-negative-controls.txt) — historical runs, not current working-tree capture.
+
+## Finalization approval — 2026-12-02
+Student explicitly approved all six decisions; compatibility approval is no longer pending. Constitution ratified 1.0.0; plan status Approved; T004 complete. Earlier pending/prohibited-delivery notes are historical. Commit/push and PR preparation into main are now authorized, but merge/tag/deploy/remote DB remain prohibited. Existing Node 22 results reused; no implementation changes in finalization. [Final convergence review](session2-convergence.md) records live-browser/raw-evidence limitations and remaining delivery gates.

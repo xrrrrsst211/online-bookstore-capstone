@@ -174,3 +174,18 @@ Introduce FTS5 through 0002_fts.sql.
 
 Any additional schema changes require
 an approved change specification.
+
+## 2026-12-02 remediation — FTS5 recovery clarification
+Cloudflare documents that export is unsupported for virtual tables, including databases containing them. Therefore wrangler d1 export is not a full-database backup solution after 0002_fts.sql.
+Source checked 2026-12-02: https://developers.cloudflare.com/d1/best-practices/import-export-data/#known-limitations
+Proposed later remote-demo strategy: student-authorized D1 Time Travel restore point before remote changes; no remote operation is performed or claimed here. Alternative drop-export-recreate workflow must first be approved and rehearsed on a disposable copy: preserve authoritative relational tables, manage FTS-dependent triggers, remove derived virtual table, export, restore relational data, recreate FTS table/triggers and backfill. Do not blindly reapply an already-recorded migration. That workaround and Time Travel restoration are Not run in this Session 2 remediation.
+For an existing intact books_fts table, rebuild with INSERT INTO books_fts(books_fts) VALUES ('rebuild'); then verify MATCH results and all three triggers. Rebuild cannot recover lost books/orders and is not a backup. No change to 0001_initial.sql.
+
+## Approved Session 2 compatibility supersession — 2026-12-02
+The student approved all six decisions in docs/session2-decisions.md on 2026-12-02. For retained catalog/purchase behavior these decisions supersede conflicting planning-era text above; historical draft text does not govern current implementation.
+- Detail response is Book directly; category label is category; lists use {books}/{categories}.
+- Existing migrations/0001_initial.sql remains authoritative for applied schema bounds/index names; no migration rewrite. Category/demo identifier max 100, title max 300, author max 200; description has no added length cap. Existing integer/nonnegative money/stock and positive quantity constraints remain; draft 32-bit upper bounds and additional type/timestamp/FK checks were not applied.
+- Purchase IDs/qty are positive JSON safe integers. API request keys are 1–200 UTF-16 units, no surrounding whitespace/NUL; UUID-only rule superseded. Same key/payload replays receipt (200); changed payload conflicts (409).
+- LIKE trims surrounding whitespace, rejects empty/whitespace-only query, caps at 100 UTF-16 units, escapes !/%/_ using !. It remains default substring search. FTS mode uses literal Unicode letter/number tokens joined with AND; punctuation-only gives empty results; bm25 then ID, max 10.
+- Post-rollback diagnostic reads do not enforce atomicity. Replenishment between failure and diagnosis can yield generic 500; this limitation is accepted.
+See docs/session2-convergence.md for verification scope. No new approval is claimed for Session 3 or Wishlist.

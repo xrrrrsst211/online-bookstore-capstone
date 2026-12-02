@@ -35,9 +35,21 @@ try {
     await sleep(500);
   }
   if(!ready) throw new Error('Local Worker did not start or D1 health failed');
+  async function snapshot() {
+    const query = "SELECT (SELECT json_group_array(json_object('id',id,'stock',stock)) FROM (SELECT id,stock FROM books ORDER BY id)) AS stocks, (SELECT COUNT(*) FROM orders) AS orders, (SELECT COUNT(*) FROM order_items) AS items, (SELECT COUNT(*) FROM order_events) AS events;";
+    const child=spawn(process.execPath,[cli,'d1','execute','DB','--local','--command',query,'--json','--config','wrangler.json','--persist-to',join(temp,'state')],{cwd:temp,env,stdio:['ignore','pipe','pipe']});
+    let output=''; let errors=''; child.stdout.on('data',c=>output+=c); child.stderr.on('data',c=>errors+=c);
+    const code=await new Promise((res,rej)=>{child.once('error',rej);child.once('exit',res);});
+    if(code!==0) throw new Error('Snapshot failed: '+errors);
+    return JSON.stringify(JSON.parse(output)[0].results);
+  }
+  const before=await snapshot();
   const tests = spawn(process.execPath,[resolve('node_modules/vitest/vitest.mjs'),'run','--config','vitest.integration.config.ts'],{cwd:root,env:{...env,TEST_BASE_URL:url},stdio:'inherit'});
   const code=await new Promise((res,rej)=>{tests.once('error',rej);tests.once('exit',res);});
   if(code!==0) process.exitCode=1;
+  const after=await snapshot();
+  if(before!==after) throw new Error('Writes-disabled tests mutated stock/order/item/event state');
+  console.log('[PASS] Disabled writes: SQL snapshots unchanged (all stock, orders, items, events)');
 } finally {
   if(worker && worker.exitCode===null) {worker.kill(); await Promise.race([new Promise(res=>worker.once('exit',res)),sleep(2500)]);}
   await rm(temp,{recursive:true,force:true,maxRetries:3,retryDelay:200});

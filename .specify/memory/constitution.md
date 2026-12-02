@@ -1,10 +1,6 @@
-<!-- Sync Impact Report: placeholder scaffold -> 0.1.0-draft (first governance proposal).
-Added: five project principles, safety constraints, approval workflow and governance.
-Removed: example placeholder text only. Templates/commands unchanged.
-TODO: human ratification date; remove this review comment before an approved commit. -->
 # Online Bookstore Constitution
 
-Status: DRAFT FOR HUMAN APPROVAL. Preparing this document does not authorize implementation.
+Status: RATIFIED on 2026-12-02 by explicit student approval of docs/session2-decisions.md proposal 5. Ratification is not retroactive approval of earlier work.
 
 ## Core Principles
 
@@ -35,8 +31,7 @@ behavior only. Unexecuted checks MUST say Not run; no invented passes, screensho
 ### V. Local safety, provenance and minimal dependencies
 Use synthetic customers/books and simulated purchases only. Use the existing single main agent and
 selected repository. Retain DB as the only D1/service resource and ASSETS for static UI in this phase.
-Every SQL command MUST target local D1. Do not deploy, commit, push, change remote resources, expose
-secrets, or modify unrelated projects. Prefer the existing React/Worker/D1/Vitest toolchain over new
+Every SQL command MUST target local D1 in this phase. Commit, push and PR creation require explicit student authorization; that authorization does not permit merge, release tags, deployment or remote database operations. Never expose secrets or modify unrelated projects. Prefer the existing React/Worker/D1/Vitest toolchain over new
 services or dependencies. Preserve student files and source evidence.
 
 ## Scope and Safety Constraints
@@ -53,11 +48,10 @@ proposal to approved. Record prompts and decisions in docs/ai-prompt-log.md. Wik
 student-owned raw evidence is not rewritten. Stop dependent work when a runtime gate fails.
 
 ## Governance
-This draft proposes project governance consistent with AGENTS.md and the course plan, not a replacement
-for higher-priority safety rules. Student ratification is pending; instructor acceptance is additionally
+This ratified constitution governs the project consistently with AGENTS.md and the course plan, without replacing higher-priority safety rules. Instructor acceptance is additionally
 needed for narrowed Wishlist scope. Amendments require rationale, impacted ACs/tasks, human approval,
 and actual regression results when code changes. Use major versions for incompatible principles,
-minor for added governance, patch for clarification; 0.1.0-draft is the first proposal, not ratified 1.0.
+minor for added governance, patch for clarification. Historical version 0.1.0-draft was proposed on 2026-12-01; version 1.0.0 is first ratified on 2026-12-02.
 Review compliance at planning and implementation handoff; exceptions need explicit approval.
 
-**Version**: 0.1.0-draft | **Ratified**: TODO(RATIFICATION_DATE): pending human approval | **Last Amended**: 2026-12-01
+**Version**: 1.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02

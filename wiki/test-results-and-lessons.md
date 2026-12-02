@@ -63,3 +63,9 @@ Source: [Session 2 test results](../docs/session2-test-results.md).
 
 Limitations: local verification only; full UI retry
 verification and search benchmarking remain unconfirmed.
+
+## 2026-12-02 remediation update
+Supersedes earlier current-status counts/retry uncertainty only; historical records remain intact. Node 22.23.5: unit 47/47, UI 7/7, integration 8/8, purchase/SQL invariants PASS, FTS triggers 3/3, concurrency 20/20, negative A/B faults detected 20/20 each. [Source and commands](../docs/session2-remediation.md), AC-ORDER-01–09 / AC-UI-04–05, base d1cebee plus uncommitted remediation. UI mocked failure tests are not live-browser proof. Student reports offline retry verified; sanitized browser capture and live conflict/committed-response-loss demonstration remain missing. Search benchmarking belongs to later sessions.
+
+## Finalization approval — 2026-12-02
+Student explicitly approved all six decisions; compatibility approval is no longer pending. Constitution ratified 1.0.0; plan status Approved; T004 complete. Earlier pending/prohibited-delivery notes are historical. Commit/push and PR preparation into main are now authorized, but merge/tag/deploy/remote DB remain prohibited. Existing Node 22 results reused; no implementation changes in finalization. [Final convergence review](../docs/session2-convergence.md) records live-browser/raw-evidence limitations and remaining delivery gates.

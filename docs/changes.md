@@ -53,3 +53,10 @@ Verification:
 
 Student approval: 2026-12-02.
 Final commit and pull request: Pending.
+
+## 2026-12-02 authorized remediation addendum
+Student authorized Session 2 implementation/tests/docs/local runs. Added targeted route/UI regressions and SQL nonmutation proof; completed post-rollback customer diagnostic and sanitized static logging; moved unsafe test implementation under tests/concurrency with wrapper compatibility; CI includes purchase and negative controls. 0001 migration unchanged. No new feature or schema behavior approved implicitly.
+Current results: [remediation](session2-remediation.md). Compatibility/governance decisions remain [proposed](session2-decisions.md), not a completed CHG approval.
+
+## Finalization approval — 2026-12-02
+Student explicitly approved all six decisions; compatibility approval is no longer pending. Constitution ratified 1.0.0; plan status Approved; T004 complete. Earlier pending/prohibited-delivery notes are historical. Commit/push and PR preparation into main are now authorized, but merge/tag/deploy/remote DB remain prohibited. Existing Node 22 results reused; no implementation changes in finalization. [Final convergence review](session2-convergence.md) records live-browser/raw-evidence limitations and remaining delivery gates.

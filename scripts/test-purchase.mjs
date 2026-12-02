@@ -509,6 +509,26 @@ try {
 
   pass('Insufficient stock rejected');
 
+  // AC-ORDER-07/09: actual Worker rejects malformed inputs without mutations.
+  const snapshotQuery = "SELECT (SELECT json_group_array(json_object('id',id,'stock',stock)) FROM (SELECT id,stock FROM books ORDER BY id)) AS stocks, (SELECT COUNT(*) FROM orders) AS orders, (SELECT COUNT(*) FROM order_items) AS items, (SELECT COUNT(*) FROM order_events) AS events;";
+  const validationBefore = await sql(snapshotQuery);
+  const invalidInputs = [null, [], {}, ...['customerId','bookId','qty'].flatMap(field => [0,-1,1.5,'1',null,Number.MAX_SAFE_INTEGER+1].map(value => ({...input(1),[field]:value}))), ...['',' ',' leading','trailing ','a'.repeat(201),'a\0b'].map(requestKey=>({...input(1),requestKey}))];
+  for (const body of invalidInputs) {
+    const result = await post(body);
+    assert.equal(result.status,400);
+    assert.deepEqual(Object.keys(result.body),['error']);
+    assert.equal(result.body.error.code,'INVALID_INPUT');
+    assert.equal(typeof result.body.error.message,'string');
+  }
+  const malformed=await fetch(base+'/api/orders',{method:'POST',body:'{'});
+  assert.equal(malformed.status,400);
+  assert.equal((await malformed.json()).error.code,'INVALID_INPUT');
+  const wrongMethod=await fetch(base+'/api/orders');
+  assert.equal(wrongMethod.status,405);
+  assert.equal((await wrongMethod.json()).error.code,'METHOD_NOT_ALLOWED');
+  assert.deepEqual(await sql(snapshotQuery),validationBefore);
+  pass('Validation/error matrix: 27 invalid inputs, malformed JSON, method 405; SQL unchanged');
+
   console.log('\n--- CONCURRENCY TRIALS ---');
 
   const trials = [];

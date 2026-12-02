@@ -194,6 +194,11 @@ export async function createPurchase(
       );
     }
 
+    const currentCustomer = await db.prepare('SELECT id FROM customers WHERE id = ?').bind(customerId).first();
+    if (!currentCustomer) {
+      return apiError(404, 'CUSTOMER_NOT_FOUND', 'Customer not found.');
+    }
+
     if (currentBook.stock < qty) {
       return apiError(
         409,
@@ -202,6 +207,8 @@ export async function createPurchase(
       );
     }
 
+    // Log no SQL, customer data or request keys.
+    console.error('Purchase batch failed; post-rollback diagnosis inconclusive.');
     return apiError(
       500,
       "INTERNAL_ERROR",
