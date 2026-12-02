@@ -10,3 +10,18 @@ Append date, action (ingest/query/lint), source path, commit, pages changed, and
 
 ### Lint and verification follow-up
 Local D1 SELECT 1 succeeded. Additional local HTTP integration failed before tests because the Worker did not become healthy within the startup window. Documentation link scan returned `DOCUMENT_LINK_ERRORS=[]`; `git diff --check` returned 0 (line-ending conversion warnings only). Integration temporary directory was absent after the runner finished. These checks do not prove browser rendering or Wishlist acceptance.
+
+## 2026-12-02 - Session 2 documentation
+
+- Action: ingest local verification results.
+- Revision: 675ec70 plus uncommitted Session 2 changes.
+- Sources: docs/session2-test-results.md, docs/browser-test-report.md, docs/search-evaluation.md.
+- Updated pages: index, test-results-and-lessons, log.
+- Outstanding: final specification review, evidence indexing, pull request and approved merge.
+- No raw wiki evidence modified.
+
+## 2026-12-02 remediation ingest
+Sources: docs/session2-remediation.md, docs/session2-decisions.md, updated traceability/browser/test reports. Revision d1cebee plus uncommitted remediation; AC-ORDER-01–09 and AC-UI-04–05. Updated index, decisions, lessons and log. Existing student evidence and wiki/raw untouched. Current results distinguish executed tests, mocked UI and student-reported browser observations. Pending: one approval batch, student sanitized browser/SQL/raw material, later authorized PR/CI/merge/tag.
+
+## Finalization approval — 2026-12-02
+Student explicitly approved all six decisions; compatibility approval is no longer pending. Constitution ratified 1.0.0; plan status Approved; T004 complete. Earlier pending/prohibited-delivery notes are historical. Commit/push and PR preparation into main are now authorized, but merge/tag/deploy/remote DB remain prohibited. Existing Node 22 results reused; no implementation changes in finalization. [Final convergence review](../docs/session2-convergence.md) records live-browser/raw-evidence limitations and remaining delivery gates.

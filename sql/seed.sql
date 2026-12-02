@@ -1,4 +1,18 @@
--- LAB 1 TODO: write INSERT statements for your approved schema using books.sample.json.
--- No business tables or records are created by this starter.
--- Use stable synthetic IDs, preserve stock on repeated seed operations.
-SELECT 1 AS seed_placeholder_not_implemented;
+INSERT INTO categories(id,name) VALUES (1,'Databases') ON CONFLICT(id) DO NOTHING;
+INSERT INTO categories(id,name) VALUES (2,'Programming') ON CONFLICT(id) DO NOTHING;
+INSERT INTO categories(id,name) VALUES (3,'AI') ON CONFLICT(id) DO NOTHING;
+INSERT INTO categories(id,name) VALUES (4,'Software Engineering') ON CONFLICT(id) DO NOTHING;
+INSERT INTO customers(id,demo_identifier) VALUES (1,'demo-a') ON CONFLICT(id) DO NOTHING;
+INSERT INTO customers(id,demo_identifier) VALUES (2,'demo-b') ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (1,1,'Database Fundamentals','Alex Example','Relational models and beginner SQL',2500,5) ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (2,1,'Practical Database Indexing','Mira Sample','B-tree indexes and query plans',3200,1) ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (3,1,'Transactions and Data Integrity','Sam Demo','Atomicity, rollback and concurrency',2900,0) ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (4,2,'TypeScript for Beginners','Lee Example','Types and functions for web developers',1800,6) ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (5,2,'React in Practice','Nora Sample','Components, state and browser forms',2700,4) ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (6,3,'Meaning-Based Search','Kai Demo','Embeddings and semantic retrieval',3400,3) ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (7,3,'Grounded AI Systems','Dana Example','Retrieval augmented generation and source evidence',3100,2) ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (8,4,'Reliable Software Delivery','Alex Example','Testing, CI and deployment',2400,5) ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (9,1,'Learning SQL Step by Step','Nora Sample','Queries, joins and aggregation',2100,8) ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (10,1,'Database Design Workbook','Lee Example','Normalization and keys',2300,3) ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (11,4,'Event-Driven Applications','Mira Sample','Queues and asynchronous processing',2800,4) ON CONFLICT(id) DO NOTHING;
+INSERT INTO books(id,category_id,title,author,description,price_cents,stock) VALUES (12,1,'Full-Text Search Basics','Sam Demo','Token search and FTS indexes',2600,2) ON CONFLICT(id) DO NOTHING;
