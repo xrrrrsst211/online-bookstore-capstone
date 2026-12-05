@@ -47,3 +47,22 @@ Cloudflare documents that export is unsupported for virtual tables, including da
 Source checked 2026-12-02: https://developers.cloudflare.com/d1/best-practices/import-export-data/#known-limitations
 Proposed later remote-demo strategy: student-authorized D1 Time Travel restore point before remote changes; no remote operation is performed or claimed here. Alternative drop-export-recreate workflow must first be approved and rehearsed on a disposable copy: preserve authoritative relational tables, manage FTS-dependent triggers, remove derived virtual table, export, restore relational data, recreate FTS table/triggers and backfill. Do not blindly reapply an already-recorded migration. That workaround and Time Travel restoration are Not run in this Session 2 remediation.
 For an existing intact books_fts table, rebuild with INSERT INTO books_fts(books_fts) VALUES ('rebuild'); then verify MATCH results and all three triggers. Rebuild cannot recover lost books/orders and is not a backup. No change to 0001_initial.sql.
+
+## Session 3 remote search observations - 2026-12-05
+
+Each cell shows result count / elapsed milliseconds.
+
+| Query | LIKE | FTS5 | Semantic |
+|---|---|---|---|
+| Database Fundamentals | 1/2733 | 1/82 | 5/719 |
+| SQL | 1/77 | 1/83 | 5/398 |
+| database indexing | 1/77 | 1/82 | 5/434 |
+| How to learn relational databases | 0/98 | 0/77 | 5/464 |
+| medieval Japanese poetry | 0/75 | 0/132 | 0/395 |
+
+Median observed latency: LIKE 77 ms, FTS5 82 ms, Semantic 434 ms.
+
+Semantic retrieval improves natural-language coverage but may
+include less relevant books. These are single observations per
+query/mode, not a rigorous repeated-trial benchmark.
+

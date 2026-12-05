@@ -19,3 +19,5 @@ jobs:
       - run: npm run test
       - run: node scripts/test-purchase.mjs
       - run: node tests/concurrency/negative-control.mjs
+
+      - run: node scripts/test-semantic.mjs

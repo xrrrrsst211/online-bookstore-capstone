@@ -34,6 +34,18 @@ try{
  matches=[];const prior=calls;r=await run(true);body=await r.json();assert.deepEqual(body.books,[]);assert.match(body.answer,/No matching/);assert.equal(calls,prior+1);pass('AC-RAG-03 empty retrieval skips generation');
  matches=[{id:'1',score:.9}];mode='unknown';body=await (await run(true)).json();assert.deepEqual(body.books,[]);pass('AC-RAG-01 unknown generated IDs rejected');
  mode='changed';body=await (await run(true)).json();assert.deepEqual(body.books.map(b=>b.id),[1]);assert.equal(body.books[0].priceCents,9999);assert.equal(body.books[0].stock,2);assert.ok(!body.answer.includes('Invented'));pass('AC-RAG-01/02 subset and post-generation current D1 values, no model prose');
+ mode='normal';
+ const originalRun=env.AI.run;
+ env.AI.run=async function(model,input){
+   const result=await originalRun.call(this,model,input);
+   if(model.includes('bge'))return result;
+   return {choices:[{message:{content:result.response}}]};
+ };
+ body=await (await run(true)).json();
+ assert.deepEqual(body.books.map(b=>b.id),[1]);
+ env.AI.run=originalRun;
+ pass('Granite choices message content regression');
+
  mode='normal';let vectors=[];let polls=0;
  const index={async describe(){return {dimensions:384,metric:'cosine'};},async upsert(v){vectors=v;return {mutationId:'upsert'};},async deleteByIds(){vectors=[];return {mutationId:'delete'};},async getByIds(){polls++;return polls===1?[]:vectors;}};
  assert.equal((await indexBook(env,index,1,async()=>{})).mutationId,'upsert');assert.equal(polls,2);assert.equal((await indexBook(env,index,999,async()=>{})).mutationId,'delete');

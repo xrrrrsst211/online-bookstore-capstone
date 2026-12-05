@@ -86,3 +86,34 @@ Read official docs on 2026-12-05 (not an account/inference check):
 5. Verify real embedding dimensions/nonzero finite vectors and selected generation schema; verify limiter identity/denials (no inference on denied calls), empty/dependency handling, changed-price grounding, index update/delete, relevance cutoff, browser UI and sanitized student evidence. These remain T017/T018, not completed by local tests.
 
 Local reproduction from repository under Node 22: node scripts/test-semantic.mjs; node node_modules/vitest/vitest.mjs run --config vitest.config.ts --maxWorkers=1 --no-file-parallelism. Existing first-block commands above reproduce other checks. No secrets or raw evidence added.
+
+## Final Session 3 verification - 2026-12-05
+
+Implementation baseline: acd681e.
+
+- Typecheck/build: PASS.
+- Unit: 47/47; UI: 18/18; integration: 8/8.
+- Local events: 9/9; semantic/RAG/security/index: 9/9.
+- Wishlist: 8/8 local D1 scenarios.
+- Real Cloudflare Cron and Queue processing verified.
+- Event 1 published at 15:10:39 UTC, processed at 15:10:45 UTC.
+- Duplicate JSON delivery did not increase sales_daily.
+- Unknown JSON and malformed Text messages reached DLQ.
+- Both remote D1 databases migrated through 0004.
+- Both Vectorize indexes contain 12 verified vectors.
+- Remote semantic search and grounded RAG verified.
+- Public purchase guard returned 403 WRITES_DISABLED.
+- Rate-limit observation: 11 successful requests followed by 429.
+- Local Wishlist add, duplicate rejection, customer separation and removal verified in browser.
+- Local purchase receipt and Processed status verified.
+- Remote event recovery used a synthetic SQL-created order, not a public purchase.
+- Granite response-format incompatibility corrected in acd681e.
+
+Public demo:
+https://bookstore-demo.dambajaav.workers.dev
+
+Limitations: public writes and Wishlist are intentionally disabled.
+Rate limiting is approximate, not a strict global counter.
+Instructor extension acceptance remains to be recorded.
+Final Lab 4/5 documentation audit remains pending.
+
