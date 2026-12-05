@@ -1,6 +1,6 @@
 import {apiError} from '../http';
 export const EMBEDDING_MODEL='@cf/baai/bge-small-en-v1.5';
-export const GENERATION_MODEL='@cf/meta/llama-3.1-8b-instruct';
+export const GENERATION_MODEL='@cf/ibm-granite/granite-4.0-h-micro';
 export interface AIEnv {
  DB:D1Database;
  AI?: {run(model:string,input:Record<string,unknown>):Promise<unknown>};

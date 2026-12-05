@@ -1,3 +1,4 @@
+import {Wishlist} from './components/Wishlist';
 import {Recommendations} from './components/Recommendations';
 
 import {
@@ -344,6 +345,7 @@ export default function App() {
           />
         )}
 
+        <Wishlist key={'wishlist-'+(receipt?.data.orderId ?? 0)} selected={detail} disabled={locked} onDetail={id=>void show(id)}/>
         <Recommendations key={receipt?.data.orderId ?? 0} disabled={locked} onDetail={id => void show(id)} />
         <h2>Book Catalog</h2>
 

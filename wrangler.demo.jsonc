@@ -1,0 +1,52 @@
+{
+  "name": "bookstore-demo",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-15",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/api"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bookstore-demo",
+      "database_id": "REPLACE_WITH_DEMO_D1_UUID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "WRITES_ENABLED": "false",
+    "WISHLIST_LOCAL_DEMO": "false"
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "bookstore-demo-semantic"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "AI_LIMITER",
+      "namespace_id": "10032",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ],
+  "queues": {
+    "producers": [],
+    "consumers": []
+  },
+  "triggers": {
+    "crons": []
+  }
+}

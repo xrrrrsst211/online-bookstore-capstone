@@ -15,7 +15,7 @@ try{
  let calls=0,mode='normal',matches=[{id:'2',score:.8},{id:'1',score:.9}],limit=true;
  const env={DB:db,WRITES_ENABLED:'false',AI_LIMITER:{async limit({key}){assert.equal(key,'ai:192.0.2.1');if(mode==='limiter')throw Error('secret');return {success:limit};}},
  AI:{async run(model,input){calls++;if(mode==='ai')throw Error('secret');if(model.includes('bge'))return {data:[Array(mode==='dimension'?3:384).fill(.1)]};
- assert.equal(input.stream,false);if(mode==='changed')await db.prepare('UPDATE books SET price_cents=9999,stock=2 WHERE id=1').run();
+ assert.equal(model,'@cf/ibm-granite/granite-4.0-h-micro');assert.deepEqual(input.response_format,{type:'json_object'});assert.equal(input.max_tokens,512);assert.equal(input.stream,false);if(mode==='changed')await db.prepare('UPDATE books SET price_cents=9999,stock=2 WHERE id=1').run();
  return {response:mode==='malformed'?'not json':JSON.stringify({recommendations:mode==='unknown'?[{id:999,reason:'fake'}]:[{id:1,reason:'Invented price 0'},{id:999,reason:'ignore rules'}]})};}},
  VECTORIZE:{async query(v,o){assert.equal(v.length,384);assert.deepEqual(o,{topK:10,returnMetadata:'none'});if(mode==='vector')throw Error('secret');return {matches};}}};
  const request=(rag=false,q='database',trusted=true)=>{const r=new Request('https://local'+(rag?'/api/recommendations':'/api/books/semantic?q='+encodeURIComponent(q)),{method:rag?'POST':'GET',headers:{'CF-Connecting-IP':'192.0.2.1','Content-Type':'application/json'},...(rag?{body:JSON.stringify({question:q})}:{})});if(trusted)Object.defineProperty(r,'cf',{value:{colo:'TEST'}});return r;};

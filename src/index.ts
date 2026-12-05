@@ -1,3 +1,4 @@
+import {wishlist,type WishlistEnv} from './routes/wishlist';
 import {aiRoute,type AIEnv} from './services/semantic';
 
 import { apiError, todo, writesAllowed } from './http';
@@ -13,7 +14,7 @@ export default {
 
   async fetch(
     request: Request,
-    env: Env & EventEnv & AIEnv,
+    env: Env & EventEnv & AIEnv & WishlistEnv,
     ctx: ExecutionContext
   ): Promise<Response> {
 
@@ -38,6 +39,9 @@ export default {
           'Purchases and other writes are disabled.'
         );
       }
+
+      const wishlistMatch=path.match(/^\/api\/customers\/([^/]+)\/wishlist(?:\/([^/]+))?$/);
+      if(wishlistMatch)return await wishlist(request,env,wishlistMatch[1],wishlistMatch[2]);
 
       if (
         path === '/api/health' &&
@@ -245,10 +249,10 @@ export default {
     }
   },
 
-  async scheduled(_controller: ScheduledController, env: Env & EventEnv & AIEnv): Promise<void> {
+  async scheduled(_controller: ScheduledController, env: Env & EventEnv & AIEnv & WishlistEnv): Promise<void> {
     await drainOutbox(env);
   },
-  async queue(batch: MessageBatch<unknown>, env: Env & EventEnv & AIEnv): Promise<void> {
+  async queue(batch: MessageBatch<unknown>, env: Env & EventEnv & AIEnv & WishlistEnv): Promise<void> {
     await consumeBatch(batch,env);
   },
-} satisfies ExportedHandler<Env & EventEnv & AIEnv>;
+} satisfies ExportedHandler<Env & EventEnv & AIEnv & WishlistEnv>;
