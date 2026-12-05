@@ -1,8 +1,9 @@
 
 import { apiError, writesAllowed } from "../http";
 import { createPurchase } from "../services/purchase";
+import {publishOrder, type EventEnv} from "../services/events";
 
-type OrderEnv = {
+type OrderEnv = EventEnv & {
   DB: D1Database;
   WRITES_ENABLED?: string;
 };
@@ -19,7 +20,8 @@ function positiveInteger(
 
 export async function handleOrder(
   request: Request,
-  env: OrderEnv
+  env: OrderEnv,
+  ctx?: ExecutionContext
 ): Promise<Response> {
 
   if (!writesAllowed(env.WRITES_ENABLED)) {
@@ -78,12 +80,17 @@ export async function handleOrder(
   }
 
   try {
-    return await createPurchase(env.DB, {
+    const response = await createPurchase(env.DB, {
       customerId,
       bookId,
       qty,
       requestKey
     });
+    if(response.ok) {
+      const publication=publishOrder(env,requestKey);
+      if(ctx) ctx.waitUntil(publication); else await publication;
+    }
+    return response;
 
   } catch {
     return apiError(

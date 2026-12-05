@@ -1,5 +1,6 @@
 
 import type { Receipt } from '../types';
+import {OrderEventStatus} from './OrderEventStatus';
 
 type Props = {
   receipt: Receipt;
@@ -53,6 +54,7 @@ export function OrderReceipt({
         <dd>{receipt.createdAt}</dd>
 
       </dl>
+      <OrderEventStatus key={receipt.orderId} orderId={receipt.orderId} requestKey={receipt.requestKey} />
 
       <p className="search-hint">
         Order and inventory recorded in D1.
