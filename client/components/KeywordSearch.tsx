@@ -48,12 +48,13 @@ export function KeywordSearch({
         <option value="fts">
           Full-Text Search (FTS5)
         </option>
+      <option value="semantic">Semantic search (AI)</option>
       </select>
 
       <p className="search-hint">
         {mode === 'like'
           ? 'Substring matching in title or author.'
-          : 'Token-based full-text search.'}
+          : mode === 'semantic' ? 'Describe the books you want (AI).' : 'Token-based full-text search.'}
       </p>
 
       <label htmlFor="keyword">

@@ -1,3 +1,4 @@
+import {aiRoute,type AIEnv} from './services/semantic';
 
 import { apiError, todo, writesAllowed } from './http';
 import { searchFts } from './services/search';
@@ -12,7 +13,7 @@ export default {
 
   async fetch(
     request: Request,
-    env: Env & EventEnv,
+    env: Env & EventEnv & AIEnv,
     ctx: ExecutionContext
   ): Promise<Response> {
 
@@ -72,7 +73,7 @@ export default {
         if(statusMatch) return await orderStatus(request,env.DB,statusMatch[1]);
 
         if (path === '/api/books/semantic') {
-          return todo(3);
+          return await aiRoute(request,env,false);
         }
 
         const select = `
@@ -224,7 +225,7 @@ export default {
         request.method === 'POST' &&
         path === '/api/recommendations'
       ) {
-        return todo(3);
+        return await aiRoute(request,env,true);
       }
 
       return apiError(
@@ -244,10 +245,10 @@ export default {
     }
   },
 
-  async scheduled(_controller: ScheduledController, env: Env & EventEnv): Promise<void> {
+  async scheduled(_controller: ScheduledController, env: Env & EventEnv & AIEnv): Promise<void> {
     await drainOutbox(env);
   },
-  async queue(batch: MessageBatch<unknown>, env: Env & EventEnv): Promise<void> {
+  async queue(batch: MessageBatch<unknown>, env: Env & EventEnv & AIEnv): Promise<void> {
     await consumeBatch(batch,env);
   },
-} satisfies ExportedHandler<Env & EventEnv>;
+} satisfies ExportedHandler<Env & EventEnv & AIEnv>;

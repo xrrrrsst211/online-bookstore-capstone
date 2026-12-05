@@ -28,3 +28,7 @@ Student approved these documents and all defaults. Only additive events migratio
 
 ## First-block execution status — 2026-12-05
 Earlier Not run statements describe planning time; current events/status results are in ../../docs/session3-events-results.md. Events migration, publisher/recovery, consumer and status implemented and locally verified; AI/Wishlist/remote/browser evidence remain outside completed verification.
+
+## Second-block authorization and execution — 2026-12-05
+Student accepted the first block and authorized semantic search, grounded recommendations, UI/security/index tooling and local mocked verification. This supersedes the earlier first-block-only execution restriction, not the original ACs. No migration changes, Wishlist, remote resources/inference, deployment, commits or pushes in this block.
+Local implementation and actual results: [verification](../../docs/session3-events-results.md#second-block-semanticrag-verification--2026-12-05). Model availability and strict/global limiter semantics remain unresolved remote compatibility gates; do not infer production readiness from mocks. Existing generation candidate retained, not silently replaced. Model prose is validated but not displayed; safe static explanation plus authoritative D1 cards prevents invented numerical claims.

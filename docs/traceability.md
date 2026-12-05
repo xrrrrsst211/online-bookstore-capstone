@@ -81,3 +81,11 @@ Actual results/provenance: [remediation report](session2-remediation.md). Existi
 
 ## Finalization approval — 2026-12-02
 Student explicitly approved all six decisions; compatibility approval is no longer pending. Constitution ratified 1.0.0; plan status Approved; T004 complete. Earlier pending/prohibited-delivery notes are historical. Commit/push and PR preparation into main are now authorized, but merge/tag/deploy/remote DB remain prohibited. Existing Node 22 results reused; no implementation changes in finalization. [Final convergence review](session2-convergence.md) records live-browser/raw-evidence limitations and remaining delivery gates.
+
+## Session 3 second-block local traceability — 2026-12-05
+- AC-SEM-01/02: src/services/semantic.ts, src/services/book-index.ts, scripts/index-books.mjs; scripts/test-semantic.mjs groups 1/9 PASS locally. Real model relevance/index freshness unverified.
+- AC-RAG-01/02/03: src/services/semantic.ts; targeted groups 6–8 plus malformed-output assertions PASS, including real local D1 price/stock update after generation. Model text never supplies cards or displayed numerical claims.
+- AC-SEC-01: shared AI_LIMITER gate, input validation/no-store/error handling in semantic.ts; groups 2–5 PASS with mock limiter. Actual platform identity, rate enforcement and generation-model compatibility remain blocking real-service verification; native rate limit is approximate/per-location, not strict global.
+- AC-UI-06/07 AI portion: client semantic mode/Recommendations; tests/ui/semantic.test.tsx 4/4 PASS with mocked fetch, actual client helpers. First-block status regression still passes. Live browser/student evidence NOT run.
+- AC-EVT-01–05: scripts/test-events.mjs 9/9 PASS regression. Session 1/2 integration, purchase and negative controls PASS.
+Current full results, exact official-doc findings, setup gates and reproducible commands: [Session 3 verification](session3-events-results.md#second-block-semanticrag-verification--2026-12-05). No screenshot/raw evidence implied by automated assertions. T010–T014/T016 local scope complete; T002/T017/T018/T019 remain open, T015 separately gated Wishlist.

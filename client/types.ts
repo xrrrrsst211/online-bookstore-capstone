@@ -15,7 +15,7 @@ export type Category = {
   name: string;
 };
 
-export type SearchMode = 'like' | 'fts';
+export type SearchMode = 'like' | 'fts' | 'semantic';
 
 export type Purchase = {
   customerId: number;

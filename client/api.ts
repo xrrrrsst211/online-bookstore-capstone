@@ -97,7 +97,7 @@ export const searchBooks = (
   mode: SearchMode = 'like'
 ) =>
   json<{ books: Book[] }>(
-    `/api/books/search?q=${encodeURIComponent(q)}&mode=${mode}`,
+    mode === 'semantic' ? `/api/books/semantic?q=${encodeURIComponent(q)}` : `/api/books/search?q=${encodeURIComponent(q)}&mode=${mode}`,
     { signal }
   );
 

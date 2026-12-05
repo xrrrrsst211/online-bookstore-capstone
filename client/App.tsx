@@ -1,3 +1,4 @@
+import {Recommendations} from './components/Recommendations';
 
 import {
   useEffect,
@@ -72,6 +73,7 @@ export default function App() {
   const [refreshError, setRefreshError] =
     useState('');
 
+  const searchAbort = useRef<AbortController | null>(null);
   const seq = useRef(0);
   const detailSeq = useRef(0);
   const lockRef = useRef(false);
@@ -95,6 +97,8 @@ export default function App() {
 
     if (lockRef.current) return;
 
+    searchAbort.current?.abort();
+    searchAbort.current=new AbortController();
     activeSearch.current = { q, mode };
 
     const n = ++seq.current;
@@ -112,7 +116,7 @@ export default function App() {
       const data = await (
         q === undefined
           ? getBooks()
-          : searchBooks(q, undefined, mode)
+          : searchBooks(q, searchAbort.current?.signal, mode)
       );
 
       if (!Array.isArray(data.books)) {
@@ -248,6 +252,7 @@ export default function App() {
 
     return () => {
       controller.abort();
+      searchAbort.current?.abort();
       ++seq.current;
       ++detailSeq.current;
     };
@@ -339,6 +344,7 @@ export default function App() {
           />
         )}
 
+        <Recommendations key={receipt?.data.orderId ?? 0} disabled={locked} onDetail={id => void show(id)} />
         <h2>Book Catalog</h2>
 
         {locked && (
