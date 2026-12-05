@@ -71,8 +71,8 @@ Status: Approved - implementation and verification in progress
 - [x] T032: Record AI assistance and actual test results.
 - [ ] T033: Update Obsidian Wiki and evidence index.
 - [x] T034: Document FTS5 recovery limitations.
-- [ ] T035: Commit changes and create pull request.
-- [ ] T036: Create verified core-a tag after approved merge.
+- [x] T035: Commit changes and create pull request.
+- [x] T036: Create verified core-a tag after approved merge.
 
 ## Completion Rules
 
