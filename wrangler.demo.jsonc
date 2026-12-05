@@ -1,8 +1,9 @@
-{
+﻿{
   "name": "bookstore-demo",
   "main": "src/index.ts",
   "compatibility_date": "2025-11-15",
-  "workers_dev": false,
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
@@ -15,7 +16,7 @@
     {
       "binding": "DB",
       "database_name": "bookstore-demo",
-      "database_id": "REPLACE_WITH_DEMO_D1_UUID",
+      "database_id": "eee4532d-012a-4f82-97c3-3b75a31b9f00",
       "migrations_dir": "migrations"
     }
   ],
@@ -50,3 +51,4 @@
     "crons": []
   }
 }
+

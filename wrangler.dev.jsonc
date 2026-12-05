@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "bookstore-dev",
   "main": "src/index.ts",
   "compatibility_date": "2025-11-15",
@@ -15,7 +15,7 @@
     {
       "binding": "DB",
       "database_name": "bookstore-dev",
-      "database_id": "REPLACE_WITH_DEV_D1_UUID",
+      "database_id": "fc1e11a6-76d2-4753-be5b-5889614bab51",
       "migrations_dir": "migrations"
     }
   ],
@@ -63,3 +63,4 @@
     ]
   }
 }
+
