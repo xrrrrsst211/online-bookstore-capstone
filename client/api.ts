@@ -10,6 +10,8 @@ import type {
 } from './types';
 
 export type ErrorCode =
+  'FORBIDDEN' |
+  'WISHLIST_ITEM_EXISTS' |
   'INVALID_INPUT' |
   'WRITES_DISABLED' |
   'CUSTOMER_NOT_FOUND' |
@@ -97,7 +99,7 @@ export const searchBooks = (
   mode: SearchMode = 'like'
 ) =>
   json<{ books: Book[] }>(
-    `/api/books/search?q=${encodeURIComponent(q)}&mode=${mode}`,
+    mode === 'semantic' ? `/api/books/semantic?q=${encodeURIComponent(q)}` : `/api/books/search?q=${encodeURIComponent(q)}&mode=${mode}`,
     { signal }
   );
 
@@ -174,3 +176,11 @@ export const recommend = (
       signal
     }
   );
+
+export type WishlistItem={bookId:number;title:string;author:string;priceCents:number;stock:number;createdAt:string};
+export const getWishlist=(customerId:number,signal?:AbortSignal)=>json<{items:WishlistItem[]}>('/api/customers/'+customerId+'/wishlist',{signal});
+export const saveWishlist=(customerId:number,bookId:number)=>json<WishlistItem>('/api/customers/'+customerId+'/wishlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookId})});
+export async function removeWishlist(customerId:number,bookId:number){
+ const r=await fetch('/api/customers/'+customerId+'/wishlist/'+bookId,{method:'DELETE'});
+ if(!r.ok){const b=await r.json().catch(()=>null) as {error?:{message?:string}}|null;throw new Error(b?.error?.message??'Could not remove book.');}
+}

@@ -1,0 +1,45 @@
+{
+  "name": "bookstore-events-local",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-15",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/api"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bookstore-events-local",
+      "database_id": "00000000-0000-0000-0000-000000000003",
+      "migrations_dir": "migrations",
+      "remote": false
+    }
+  ],
+  "vars": {
+    "WRITES_ENABLED": "true"
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "ORDER_QUEUE",
+        "queue": "bookstore-events-local"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "bookstore-events-local",
+        "max_retries": 3,
+        "dead_letter_queue": "bookstore-events-local-dlq"
+      }
+    ]
+  },
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  }
+}

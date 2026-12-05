@@ -1,5 +1,5 @@
 # Book Wishlist Data Model and ERD
-Status: Draft for review, 2026-12-01. No migration/DDL executed. This is a later seventh table,
+Status: Student-approved model, 2026-12-05. This is a later seventh table,
 not part of the six-table initial migration. Parent definitions: [common model](../001-catalog-search/data-model.md).
 
 ```mermaid
@@ -45,3 +45,9 @@ Bind all IDs. Do not replace duplicate rows (would silently reset timestamp); re
 Future tests check PK/FKs/null/type/range/timestamp lengths, correct per-customer JOIN and delete scope,
 no stock changes, duplicate timestamp preservation, cascades in isolated fixtures, and foreign_key_check.
 Expected results Not run. Migration must follow FTS5 using the actual approved migration sequence.
+
+## Finalized implementation decision — 2026-12-05
+Student approved existing Wishlist proposal and local implementation. Earlier closed/draft gates are historical. Preserve AC-EXT-01/02/03 and API contracts above. Add 0004_wishlist.sql after existing 0003; never edit prior migrations. Use existing D1/React/Vitest, no new dependencies. Implement detailed tasks in tasks.md before verification.
+Access boundary: synthetic local demo only, explicit WISHLIST_LOCAL_DEMO=true binding AND loopback URL; otherwise 403 FORBIDDEN for all Wishlist reads/writes. Never treat customerId as authentication. Mutations first retain WRITES_ENABLED guard, reject cross-origin browser mutations; lists use no-store. Public dev/demo configs disable Wishlist entirely. Public per-user authentication is not designed or claimed. Loopback is not an isolation boundary against local machine users; only synthetic data permitted.
+UI uses a customer selector (synthetic IDs 1/2), save from selected book detail, persisted Wishlist panel with remove/detail, reload/retry, pending and stale/abort guards. SQL scopes every read/delete by customer; duplicate insert uses ON CONFLICT(customer_id,book_id) DO NOTHING + RETURNING to return 409 without timestamp reset.
+Course compatibility: section 4.2 requires entity/relation, migration, API, visible UI, two normal plus one boundary automated test; these are retained. Course sample topic also includes Price Alert/history. Narrower Book Wishlist requires instructor topic approval, not established by student approval. No price-alert implementation or instructor acceptance is fabricated; retain this assessment blocker separately from local implementation.

@@ -1,9 +1,9 @@
 # Feature Specification: Book Wishlist
 
 **Feature directory**: specs/004-individual-extension (explicitly requested course ID)
-**Feature Branch**: no new branch; current feature/lab1-catalog-search retained
+**Feature Branch**: feature/003-advanced
 **Created**: 2026-12-01
-**Status**: DRAFT ONLY — not approved for implementation; all ACs Not run.
+**Status**: Student-approved for local implementation, 2026-12-05; instructor topic acceptance remains unverified.
 **Input**: Session 1 request and [student proposal](../../docs/proposal.md).
 
 ## User Scenarios & Testing
@@ -53,3 +53,9 @@ extension remains pending. Parent common schema and core-a must exist before imp
 customer selection is not authentication; public/private-user access design is outside this local demo.
 Price history/alerts, multiple/shared named lists, payments, reservations, public deployment and all
 extension code are excluded. Human approval of feature/plan/tasks is required separately from 001.
+
+## Finalized implementation decision — 2026-12-05
+Student approved existing Wishlist proposal and local implementation. Earlier closed/draft gates are historical. Preserve AC-EXT-01/02/03 and API contracts above. Add 0004_wishlist.sql after existing 0003; never edit prior migrations. Use existing D1/React/Vitest, no new dependencies. Implement detailed tasks in tasks.md before verification.
+Access boundary: synthetic local demo only, explicit WISHLIST_LOCAL_DEMO=true binding AND loopback URL; otherwise 403 FORBIDDEN for all Wishlist reads/writes. Never treat customerId as authentication. Mutations first retain WRITES_ENABLED guard, reject cross-origin browser mutations; lists use no-store. Public dev/demo configs disable Wishlist entirely. Public per-user authentication is not designed or claimed. Loopback is not an isolation boundary against local machine users; only synthetic data permitted.
+UI uses a customer selector (synthetic IDs 1/2), save from selected book detail, persisted Wishlist panel with remove/detail, reload/retry, pending and stale/abort guards. SQL scopes every read/delete by customer; duplicate insert uses ON CONFLICT(customer_id,book_id) DO NOTHING + RETURNING to return 409 without timestamp reset.
+Course compatibility: section 4.2 requires entity/relation, migration, API, visible UI, two normal plus one boundary automated test; these are retained. Course sample topic also includes Price Alert/history. Narrower Book Wishlist requires instructor topic approval, not established by student approval. No price-alert implementation or instructor acceptance is fabricated; retain this assessment blocker separately from local implementation.
