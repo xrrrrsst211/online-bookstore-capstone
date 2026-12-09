@@ -1,0 +1,54 @@
+[
+  {
+    "results": [
+      {
+        "id": 5,
+        "parent": 0,
+        "notused": 216,
+        "detail": "SCAN b"
+      },
+      {
+        "id": 15,
+        "parent": 0,
+        "notused": 45,
+        "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "id": 6,
+        "parent": 0,
+        "notused": 132,
+        "detail": "SCAN books_fts VIRTUAL TABLE INDEX 0:M2"
+      },
+      {
+        "id": 11,
+        "parent": 0,
+        "notused": 45,
+        "detail": "SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+      },
+      {
+        "id": 14,
+        "parent": 0,
+        "notused": 45,
+        "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+      },
+      {
+        "id": 35,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR ORDER BY"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]

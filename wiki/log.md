@@ -1,5 +1,5 @@
 # Wiki log
-Append date, action (ingest/query/lint), source path, commit, pages changed, and outstanding questions. No executed student evidence yet.
+Append date, action (ingest/query/lint), source path, commit, pages changed, and outstanding questions. Older records retain their original scope.
 
 ## 2026-12-01 — Ingest and design cross-links
 - Authority: student explicitly requested local setup verification, a design-only Wishlist proposal, setup evidence and Wiki updates.
@@ -25,3 +25,7 @@ Sources: docs/session2-remediation.md, docs/session2-decisions.md, updated trace
 
 ## Finalization approval — 2026-12-02
 Student explicitly approved all six decisions; compatibility approval is no longer pending. Constitution ratified 1.0.0; plan status Approved; T004 complete. Earlier pending/prohibited-delivery notes are historical. Commit/push and PR preparation into main are now authorized, but merge/tag/deploy/remote DB remain prohibited. Existing Node 22 results reused; no implementation changes in finalization. [Final convergence review](../docs/session2-convergence.md) records live-browser/raw-evidence limitations and remaining delivery gates.
+
+## 2026-12-09 | proposed Session 4 ingest and lint
+
+Source: `11d9b87`. Cross-linked the [evidence index](../docs/evidence-index.md), [all ACs](../docs/traceability.md#session-4-traceability--2026-12-09), and [convergence and lint](../docs/session4-convergence.md). Updated only these four curated pages in the proposed patch. No raw evidence, specs, or source files touched. Instructor feedback and release identity remain open.

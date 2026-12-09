@@ -69,3 +69,7 @@ Supersedes earlier current-status counts/retry uncertainty only; historical reco
 
 ## Finalization approval — 2026-12-02
 Student explicitly approved all six decisions; compatibility approval is no longer pending. Constitution ratified 1.0.0; plan status Approved; T004 complete. Earlier pending/prohibited-delivery notes are historical. Commit/push and PR preparation into main are now authorized, but merge/tag/deploy/remote DB remain prohibited. Existing Node 22 results reused; no implementation changes in finalization. [Final convergence review](../docs/session2-convergence.md) records live-browser/raw-evidence limitations and remaining delivery gates.
+
+## Session 4 evidence | 2026-12-09
+
+Node 22 source baseline `11d9b87`. Local: 47 unit, 18 component UI, 8 Worker/D1 integration, 20 concurrency, 9 event, 10 mocked semantic/RAG, and 8 Wishlist groups passed. Remote public GET smoke is dated Dec 9. Real Queue/RAG and 403/429 come from the Dec 5 report. See [scope and limitations](../docs/session4-verification.md) and [search evidence](../docs/search-evaluation.md). No fresh live inference or local full-browser capture is claimed.

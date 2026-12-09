@@ -1,0 +1,64 @@
+(node:1212) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1212) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Experiment A: unsafe purchase WITHOUT CHECK; forced read barrier
+┌─────────┬───────┬───────────┬───────┬────────┬───────┬────────┬──────┬─────────┬──────────┬─────────┐
+│ (index) │ trial │ statuses  │ stock │ orders │ items │ events │ sold │ partial │ oversell │ correct │
+├─────────┼───────┼───────────┼───────┼────────┼───────┼────────┼──────┼─────────┼──────────┼─────────┤
+│ 0       │ 1     │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 1       │ 2     │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 2       │ 3     │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 3       │ 4     │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 4       │ 5     │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 5       │ 6     │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 6       │ 7     │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 7       │ 8     │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 8       │ 9     │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 9       │ 10    │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 10      │ 11    │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 11      │ 12    │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 12      │ 13    │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 13      │ 14    │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 14      │ 15    │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 15      │ 16    │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 16      │ 17    │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 17      │ 18    │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 18      │ 19    │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+│ 19      │ 20    │ '201/201' │ -1    │ 2      │ 2     │ 2      │ 2    │ 0       │ true     │ false   │
+└─────────┴───────┴───────────┴───────┴────────┴───────┴────────┴──────┴─────────┴──────────┴─────────┘
+
+Experiment B: unsafe purchase WITH CHECK; forced read barrier
+┌─────────┬───────┬───────────┬───────┬────────┬───────┬────────┬──────┬─────────┬──────────┬─────────┐
+│ (index) │ trial │ statuses  │ stock │ orders │ items │ events │ sold │ partial │ oversell │ correct │
+├─────────┼───────┼───────────┼───────┼────────┼───────┼────────┼──────┼─────────┼──────────┼─────────┤
+│ 0       │ 1     │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 1       │ 2     │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 2       │ 3     │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 3       │ 4     │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 4       │ 5     │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 5       │ 6     │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 6       │ 7     │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 7       │ 8     │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 8       │ 9     │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 9       │ 10    │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 10      │ 11    │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 11      │ 12    │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 12      │ 13    │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 13      │ 14    │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 14      │ 15    │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 15      │ 16    │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 16      │ 17    │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 17      │ 18    │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 18      │ 19    │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+│ 19      │ 20    │ '201/409' │ 0     │ 2      │ 1     │ 1      │ 1    │ 1       │ false    │ false   │
+└─────────┴───────┴───────────┴───────┴────────┴───────┴────────┴──────┴─────────┴──────────┴─────────┘
+┌─────────┬────────────┬────────┬─────────────┬───────────────┬─────────┐
+│ (index) │ experiment │ trials │ overselling │ partialWrites │ correct │
+├─────────┼────────────┼────────┼─────────────┼───────────────┼─────────┤
+│ 0       │ 'A'        │ 20     │ 20          │ 0             │ 0       │
+│ 1       │ 'B'        │ 20     │ 0           │ 20            │ 0       │
+└─────────┴────────────┴────────┴─────────────┴───────────────┴─────────┘
+NEGATIVE CONTROLS A/B: PASS (expected faults detected)
+Experiment C: run scripts/test-purchase.mjs separately against actual application.

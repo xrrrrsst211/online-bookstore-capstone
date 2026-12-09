@@ -60,3 +60,9 @@ Current results: [remediation](session2-remediation.md). Compatibility/governanc
 
 ## Finalization approval — 2026-12-02
 Student explicitly approved all six decisions; compatibility approval is no longer pending. Constitution ratified 1.0.0; plan status Approved; T004 complete. Earlier pending/prohibited-delivery notes are historical. Commit/push and PR preparation into main are now authorized, but merge/tag/deploy/remote DB remain prohibited. Existing Node 22 results reused; no implementation changes in finalization. [Final convergence review](session2-convergence.md) records live-browser/raw-evidence limitations and remaining delivery gates.
+
+## Session 4 review | 2026-12-09
+
+CHG-001 was rechecked. For both LIKE and FTS5, `database`, `DATABASE`, and `  database  ` returned the same ordered IDs within each mode. A whitespace-only query returned HTTP 400. The requirement and its existing implementation are unchanged. See [search evaluation](search-evaluation.md#session-4-search-evaluation--2026-12-09).
+
+This package proposes documentation, wiki and CI coverage updates only. No new feature change or instructor feedback is recorded.

@@ -1,8 +1,12 @@
-# Reflection
+# Final reflection | review draft
 
-- What I built and verified:
-- Relational model / SQL / integrity lessons:
-- AI contribution versus my decisions:
-- AI errors or labeled fault exercise:
-- Living spec and wiki contributions:
-- Unmet criteria and improvements:
+1. **Project.** I built a small online bookstore where a reader can search a catalog, view current stock, buy a book in the local demo, and keep a wishlist.
+2. **Database concepts.** Books, categories, customers, orders and order items are separate relations. Primary and foreign keys matter more than React validation: they protect stored data regardless of the client. Order items keep the sale-time unit price. The Wishlist join reads current catalog prices. FTS5 indexes title and author; it is not a second source of catalog data.
+3. **Full stack.** React reads JSON from the Worker. The Worker validates parameters and uses D1. The purchase batch changes stock and writes the order, item and outbox together. Twenty concurrent final-copy races checked the SQL state as well as HTTP.
+4. **Individual extension.** `wishlist_items` links many customers to many books. Its composite key prevents duplicate pairs; deleting one customer's row does not change another customer's list or reserve stock.
+5. **AI contribution and review.** AI-assisted work helped draft specifications, code, tests and documentation. I should be able to point to an approved requirement, the relevant SQL/Worker path, and the observed output before calling a feature verified.
+6. **Error analysis.** Granite returned its content in a shape the recommendation parser did not handle. The correction was covered by a regression. Separately, the seeded SQL example shows why filtering a category is not equivalent to following a Wishlist relationship.
+7. **Verification.** The local HTTP and SQL checks showed one winning order per race, one stock decrement on same-key replay, and no changes on the local read-only 403. Queue idempotency was checked with duplicate delivery. The dates and environments are listed in the evidence index.
+8. **Living specification.** CHG-001 trims outer whitespace before validation. The fresh search run confirmed equivalent results and a 400 response for blank input.
+9. **Wiki.** The updated pages connect decisions and limitations to source revisions and test records. A dated historical observation is not a promise about the current deployment.
+10. **Limits and future work.** The catalog has only 12 books, so latency comparisons are narrow. The latest run did not call Workers AI. A same-dataset Vectorize ranking/latency benchmark would require a separate approved run. The release still needs the signed-in Cloudflare record and final GitHub checks.

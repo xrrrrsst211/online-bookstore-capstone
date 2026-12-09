@@ -1,0 +1,4 @@
+Read-only 403 WRITES_DISABLED; all stock and order/item/event SQL snapshots unchanged (local)
+Search result cap: 12 matching fixture rows; LIKE and FTS5 returned IDs 5001–5010
+LIKE API ordered IDs match direct SQL: [1,2,10]
+Labeled seeded SQL exercise: incorrect category IDs [1,2,3,9,10,12]; correct Wishlist JOIN IDs [1,5]
