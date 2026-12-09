@@ -1,5 +1,5 @@
 # Design decisions
-Record each approved decision with date, requirement/AC, alternatives, rationale, spec path, commit and evidence. Distinguish course guidance from verified decisions. No student decisions recorded yet.
+Record each approved decision with date, requirement/AC, alternatives, rationale, spec path, commit and evidence. Distinguish course guidance from verified decisions. Earlier proposal notes are retained as historical records.
 
 ## 2026-12-01 — Book Wishlist proposal (not implementation approval)
 The student selected Book Wishlist. Proposed `wishlist_items(customer_id, book_id, created_at)` resolves customers–books M:N with composite PK and two FKs. Current book details remain in books and are joined on read; saving does not reserve stock. See [proposal](../docs/proposal.md), AC-EXT-01/02/03. Reduced scope excludes price alerts; instructor acceptance and detailed spec/task approval remain outstanding.
@@ -13,3 +13,7 @@ Authorized: preserve 0001, keep unsafe experiments in tests/concurrency, add CI 
 
 ## Finalization approval — 2026-12-02
 Student explicitly approved all six decisions; compatibility approval is no longer pending. Constitution ratified 1.0.0; plan status Approved; T004 complete. Earlier pending/prohibited-delivery notes are historical. Commit/push and PR preparation into main are now authorized, but merge/tag/deploy/remote DB remain prohibited. Existing Node 22 results reused; no implementation changes in finalization. [Final convergence review](../docs/session2-convergence.md) records live-browser/raw-evidence limitations and remaining delivery gates.
+
+## Current decisions | 2026-12-09
+
+At `11d9b87`, Wishlist has a composite key and reads current fields through a D1 JOIN (AC-EXT-01–03). It does not reserve inventory. D1 is authoritative; FTS5/Vectorize are derived search indexes. Older proposal and no-remote-setup statements describe earlier milestones. [Migration](../migrations/0004_wishlist.sql) · [Verification](../docs/session4-verification.md)

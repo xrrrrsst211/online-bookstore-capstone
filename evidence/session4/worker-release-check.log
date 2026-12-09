@@ -1,0 +1,5 @@
+Search: 7 fixed queries, 2 modes, 1 first + 5 repeat runs; ordered IDs stable; case/whitespace and no match verified
+Purchase 5→4; receipt replay 200 unchanged; conflict & insufficient 409; invalid IDs/quantity nonmutating; read status 404/processed; daily sales=1
+Wishlist HTTP add 201, duplicate 409, current D1 stock, customer isolation and removal 204
+20/20 concurrency trials: one 201 and one 409, stock 0, one order/item/event per book; final totals 21 each; FK check empty
+FTS5 INSERT/UPDATE/DELETE synchronization: 3/3

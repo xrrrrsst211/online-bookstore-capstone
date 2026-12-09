@@ -1,0 +1,81 @@
+{
+  "utc": "2026-12-09T06:39:03.067570+00:00",
+  "target": "https://bookstore-demo.dambajaav.workers.dev",
+  "http_checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "media_type": "text/html",
+      "bytes": 302
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "media_type": "text/css",
+      "bytes": 2413
+    },
+    {
+      "path": "/assets/app.js",
+      "status": 200,
+      "media_type": "text/javascript",
+      "bytes": 202816
+    },
+    {
+      "path": "/api/health",
+      "status": 200,
+      "media_type": "application/json",
+      "result": {
+        "status": "ok",
+        "d1": 1
+      }
+    },
+    {
+      "path": "/api/books",
+      "status": 200,
+      "media_type": "application/json",
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "path": "/api/books/search?q=SQL&mode=fts",
+      "status": 200,
+      "media_type": "application/json",
+      "ids": [
+        9
+      ]
+    },
+    {
+      "path": "/api/books/search?q=database&mode=like",
+      "status": 200,
+      "media_type": "application/json",
+      "ids": [
+        1,
+        2,
+        10
+      ]
+    },
+    {
+      "path": "/api/books/1",
+      "status": 200,
+      "media_type": "application/json",
+      "book": {
+        "id": 1,
+        "title": "Database Fundamentals",
+        "priceCents": 2500,
+        "stock": 5
+      }
+    }
+  ]
+}

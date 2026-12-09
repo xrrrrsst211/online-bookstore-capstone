@@ -1,0 +1,15 @@
+(node:1335) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1335) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[PASS] AC-EXT-01 add/list customer-scoped pairs
+(node:1335) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[PASS] AC-EXT-01 persistence across D1 runtime restart and current catalog hydration
+[PASS] Real workerd HTTP route permits explicit loopback synthetic demo
+[PASS] AC-EXT-03 duplicate/concurrent protection preserves original timestamp
+[PASS] AC-EXT-02 scoped remove, repeated remove and empty list
+[PASS] Invalid types/ranges/JSON/methods and missing parents rejected
+[PASS] Writes-disabled/local-only/origin guards; no cross-customer or stock mutation
+[PASS] Direct PK/FK/NOT NULL/CHECK constraints, parent cascade and FK integrity
+8/8 Wishlist scenario groups PASS

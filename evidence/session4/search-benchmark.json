@@ -1,0 +1,373 @@
+{
+  "timeUTC": "2026-12-09T06:37:20.507Z",
+  "runs": [
+    {
+      "kind": "Exact title",
+      "q": "Learning SQL Step by Step",
+      "relevant": [
+        9
+      ],
+      "mode": "like",
+      "ids": [
+        9
+      ],
+      "first": 12.51,
+      "warm": [
+        4.53,
+        3.63,
+        3.26,
+        3.44,
+        3.26
+      ],
+      "median": 3.44,
+      "precision": [
+        0.3333333333333333,
+        0.2,
+        0.1
+      ]
+    },
+    {
+      "kind": "Exact title",
+      "q": "Learning SQL Step by Step",
+      "relevant": [
+        9
+      ],
+      "mode": "fts",
+      "ids": [
+        9
+      ],
+      "first": 3.6,
+      "warm": [
+        3.48,
+        4.47,
+        3.06,
+        2.55,
+        2.39
+      ],
+      "median": 3.06,
+      "precision": [
+        0.3333333333333333,
+        0.2,
+        0.1
+      ]
+    },
+    {
+      "kind": "Author",
+      "q": "Alex Example",
+      "relevant": [
+        1,
+        8
+      ],
+      "mode": "like",
+      "ids": [
+        1,
+        8
+      ],
+      "first": 2.53,
+      "warm": [
+        3.43,
+        2.3,
+        3.58,
+        2.66,
+        2.57
+      ],
+      "median": 2.66,
+      "precision": [
+        0.6666666666666666,
+        0.4,
+        0.2
+      ]
+    },
+    {
+      "kind": "Author",
+      "q": "Alex Example",
+      "relevant": [
+        1,
+        8
+      ],
+      "mode": "fts",
+      "ids": [
+        1,
+        8
+      ],
+      "first": 2.81,
+      "warm": [
+        4.27,
+        4.8,
+        3.18,
+        2.68,
+        2.73
+      ],
+      "median": 3.18,
+      "precision": [
+        0.6666666666666666,
+        0.4,
+        0.2
+      ]
+    },
+    {
+      "kind": "Keyword",
+      "q": "database",
+      "relevant": [
+        1,
+        2,
+        10
+      ],
+      "mode": "like",
+      "ids": [
+        1,
+        2,
+        10
+      ],
+      "first": 2.77,
+      "warm": [
+        2.6,
+        2.84,
+        2.66,
+        2.74,
+        2.77
+      ],
+      "median": 2.74,
+      "precision": [
+        1,
+        0.6,
+        0.3
+      ]
+    },
+    {
+      "kind": "Keyword",
+      "q": "database",
+      "relevant": [
+        1,
+        2,
+        10
+      ],
+      "mode": "fts",
+      "ids": [
+        1,
+        2,
+        10
+      ],
+      "first": 2.48,
+      "warm": [
+        2.58,
+        2.57,
+        3.57,
+        2.86,
+        2.47
+      ],
+      "median": 2.58,
+      "precision": [
+        1,
+        0.6,
+        0.3
+      ]
+    },
+    {
+      "kind": "Case",
+      "q": "DATABASE",
+      "relevant": [
+        1,
+        2,
+        10
+      ],
+      "mode": "like",
+      "ids": [
+        1,
+        2,
+        10
+      ],
+      "first": 2.43,
+      "warm": [
+        3.74,
+        2.54,
+        2.81,
+        2.67,
+        2.46
+      ],
+      "median": 2.67,
+      "precision": [
+        1,
+        0.6,
+        0.3
+      ]
+    },
+    {
+      "kind": "Case",
+      "q": "DATABASE",
+      "relevant": [
+        1,
+        2,
+        10
+      ],
+      "mode": "fts",
+      "ids": [
+        1,
+        2,
+        10
+      ],
+      "first": 2.58,
+      "warm": [
+        2.85,
+        2.66,
+        2.71,
+        2.51,
+        2.81
+      ],
+      "median": 2.71,
+      "precision": [
+        1,
+        0.6,
+        0.3
+      ]
+    },
+    {
+      "kind": "Outer whitespace",
+      "q": "  database  ",
+      "relevant": [
+        1,
+        2,
+        10
+      ],
+      "mode": "like",
+      "ids": [
+        1,
+        2,
+        10
+      ],
+      "first": 2.34,
+      "warm": [
+        2.8,
+        2.52,
+        2.58,
+        2.38,
+        2.31
+      ],
+      "median": 2.52,
+      "precision": [
+        1,
+        0.6,
+        0.3
+      ]
+    },
+    {
+      "kind": "Outer whitespace",
+      "q": "  database  ",
+      "relevant": [
+        1,
+        2,
+        10
+      ],
+      "mode": "fts",
+      "ids": [
+        1,
+        2,
+        10
+      ],
+      "first": 2.37,
+      "warm": [
+        2.37,
+        2.35,
+        2.41,
+        2.42,
+        3.69
+      ],
+      "median": 2.41,
+      "precision": [
+        1,
+        0.6,
+        0.3
+      ]
+    },
+    {
+      "kind": "Natural language",
+      "q": "Beginner books for learning SQL",
+      "relevant": [
+        1,
+        9
+      ],
+      "mode": "like",
+      "ids": [],
+      "first": 2.41,
+      "warm": [
+        2.28,
+        2.35,
+        2.44,
+        2.48,
+        2.47
+      ],
+      "median": 2.44,
+      "precision": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "Natural language",
+      "q": "Beginner books for learning SQL",
+      "relevant": [
+        1,
+        9
+      ],
+      "mode": "fts",
+      "ids": [],
+      "first": 2.87,
+      "warm": [
+        2.62,
+        2.7,
+        2.48,
+        3.09,
+        2.35
+      ],
+      "median": 2.62,
+      "precision": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "No match",
+      "q": "medieval astronomy",
+      "relevant": [],
+      "mode": "like",
+      "ids": [],
+      "first": 2.43,
+      "warm": [
+        2.35,
+        3.62,
+        4.01,
+        2.33,
+        2.42
+      ],
+      "median": 2.42,
+      "precision": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "kind": "No match",
+      "q": "medieval astronomy",
+      "relevant": [],
+      "mode": "fts",
+      "ids": [],
+      "first": 2.51,
+      "warm": [
+        2.39,
+        2.35,
+        2.51,
+        2.33,
+        2.47
+      ],
+      "median": 2.39,
+      "precision": [
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+(node:1247) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1247) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[PASS] AC-EVT-01: committed purchase publishes stable event ID and marks after send
+[PASS] AC-EVT-05: missing/wrong/query-string keys indistinguishable from absent order
+[PASS] AC-EVT-02: concurrent duplicate delivery commits inbox/projection once; status processed
+[PASS] Additive migration rejects negative projection and missing event FK
+Outbox publication deferred for scheduled recovery.
+[PASS] AC-EVT-03/04: publish outage preserves receipt; scheduled recovery and empty drain
+[PASS] AC-EVT-02/03: forced failure rolls back inbox, aggregate and status; retry reconciles sales
+[PASS] AC-EVT-01/03: send-before-mark crash republishes same ID; duplicate effect harmless
+Event not processed; retry or configured dead-letter delivery required.
+Event not processed; retry or configured dead-letter delivery required.
+[PASS] Queue acknowledges committed duplicate; invalid/unknown messages request retry (DLQ configured separately)
+[PASS] Session 2 same-key replay remains one decrement
+EVENT TESTS: 9/9 PASS; real local D1, mocked transport; remote Queue/DLQ Not run.

@@ -1,0 +1,15 @@
+(node:1291) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1291) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[PASS] AC-SEM ranked D1 hydration, stale/invalid IDs, cutoff, dedup
+[PASS] Invalid query/JSON/oversized input rejected before AI
+[PASS] AC-SEC shared key on both routes; denied requests call no AI
+[PASS] Missing bindings and untrusted identity fail closed
+[PASS] Upstream errors, dimensions, limiter outage sanitized
+[PASS] AC-RAG-03 empty retrieval skips generation
+[PASS] AC-RAG-01 unknown generated IDs rejected
+[PASS] AC-RAG-01/02 subset and post-generation current D1 values, no model prose
+[PASS] Granite choices message content regression
+[PASS] Index upsert/update/delete, dimension guard and bounded visibility failure
+10/10 semantic/RAG/security/index scenarios passed
